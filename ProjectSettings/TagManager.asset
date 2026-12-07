@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Quicksand
+  - SafeGround
   layers:
   - Default
   - TransparentFX
