@@ -68,6 +68,12 @@ public class PuzzleManager : MonoBehaviour
             CheckPuzzle();
     }
 
+    public bool Matches(int index, string symbol)
+    {
+        return index >= 0 && index < StatueCount && HasValidCorrectSymbols()
+            && string.Equals(correctSymbols[index], symbol, StringComparison.Ordinal);
+    }
+
     private bool HasValidCorrectSymbols()
     {
         if (correctSymbols == null || correctSymbols.Length != StatueCount)

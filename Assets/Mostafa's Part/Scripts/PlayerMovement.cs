@@ -229,7 +229,9 @@ public class PlayerMovement : MonoBehaviour
     {
         UsedInput = true;
         if (Time.timeScale <= 0) return;
+        bool wasOpen = uiOpen;
         CheckPanels();
+        if (wasOpen && !uiOpen) return;
 
         // a panel is open, nothing moves
         if (uiOpen)
@@ -516,7 +518,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Interact()
     {
-        if (!canInteract)
+        if (!canInteract || uiOpen)
         {
             return;
         }
@@ -600,6 +602,7 @@ public class PlayerMovement : MonoBehaviour
     // anything with an IInteractable script on it (or on its parent) gets Interact()
     void TryInteract(Vector2 screenPoint)
     {
+        if (uiOpen || UsedInput) return;
         Ray ray = cam.ScreenPointToRay(screenPoint);
         ray.origin = cam.transform.position;
 
@@ -697,6 +700,7 @@ public class PlayerMovement : MonoBehaviour
         {
             watchedPanels.Add(panel);
         }
+        CheckPanels();
     }
 
     void LockMouse()

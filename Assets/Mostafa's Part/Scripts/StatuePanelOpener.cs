@@ -9,6 +9,9 @@ public class StatuePanelOpener : MonoBehaviour, IInteractable
     [Tooltip("hide the panel when the game starts")]
     [SerializeField] private bool startClosed = true;
 
+    public GameObject Panel => panel;
+    public System.Func<bool> CanOpen { get; set; }
+
     void Start()
     {
         if (panel != null && startClosed)
@@ -25,6 +28,7 @@ public class StatuePanelOpener : MonoBehaviour, IInteractable
             return;
         }
 
+        if (CanOpen != null && !CanOpen()) return;
         panel.SetActive(true);
 
         // the player stops moving and gets the mouse back while the panel is open

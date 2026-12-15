@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 1
-  symbol: WrongSymbol2
+  symbol: CanopicJar
   puzzleManager: {fileID: 255950850}
 --- !u!65 &86874389
 BoxCollider:
@@ -324,9 +324,9 @@ MonoBehaviour:
   hiddenSymbol: {fileID: 1899406676}
   puzzleProgress: {fileID: 255950852}
   statueIndex: 1
-  revealedSymbol: EyeOfHorus
+  revealedSymbol: Anubis
   disappearDuration: 2
-  disappearHeight: 2
+  disappearHeight: 5
   symbolRevealDelay: 0.1
 --- !u!114 &102306421
 MonoBehaviour:
@@ -392,9 +392,9 @@ MonoBehaviour:
   hiddenSymbol: {fileID: 1910765857}
   puzzleProgress: {fileID: 255950852}
   statueIndex: 0
-  revealedSymbol: Ankh
+  revealedSymbol: Ma'at
   disappearDuration: 2
-  disappearHeight: 2
+  disappearHeight: 5
   symbolRevealDelay: 0.1
 --- !u!114 &110073307
 MonoBehaviour:
@@ -456,7 +456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 0
-  symbol: WrongSymbol2
+  symbol: Heart
   puzzleManager: {fileID: 255950850}
 --- !u!1 &120403380
 GameObject:
@@ -508,9 +508,9 @@ MonoBehaviour:
   hiddenSymbol: {fileID: 1401073573}
   puzzleProgress: {fileID: 255950852}
   statueIndex: 2
-  revealedSymbol: Scarab
+  revealedSymbol: Osiris
   disappearDuration: 2
-  disappearHeight: 2
+  disappearHeight: 5
   symbolRevealDelay: 0.1
 --- !u!114 &120403383
 MonoBehaviour:
@@ -666,7 +666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 1
-  symbol: WrongSymbol
+  symbol: Scarab
   puzzleManager: {fileID: 255950850}
 --- !u!65 &180864906
 BoxCollider:
@@ -1031,6 +1031,7 @@ GameObject:
   - component: {fileID: 255950851}
   - component: {fileID: 255950850}
   - component: {fileID: 255950852}
+  - component: {fileID: 255950853}
   m_Layer: 0
   m_Name: Puzzle_01_ThreeStatues
   m_TagString: Untagged
@@ -1051,9 +1052,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleManager
   correctSymbols:
-  - Ankh
-  - EyeOfHorus
-  - Scarab
+  - Feather
+  - Jackal
+  - DjedPillar
   statuesToReveal:
   - {fileID: 110073306}
   - {fileID: 102306419}
@@ -1222,7 +1223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 2
-  symbol: WrongSymbol2
+  symbol: Ankh
   puzzleManager: {fileID: 255950850}
 --- !u!65 &265764370
 BoxCollider:
@@ -1756,7 +1757,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &475719386
 Transform:
   m_ObjectHideFlags: 0
@@ -2427,7 +2428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 2
-  symbol: Scarab
+  symbol: DjedPillar
   puzzleManager: {fileID: 255950850}
 --- !u!65 &619872712
 BoxCollider:
@@ -3106,7 +3107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 0
-  symbol: WrongSymbol
+  symbol: SunDisk
   puzzleManager: {fileID: 255950850}
 --- !u!1001 &912797274
 PrefabInstance:
@@ -3330,7 +3331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 1
-  symbol: EyeOfHorus
+  symbol: Jackal
   puzzleManager: {fileID: 255950850}
 --- !u!65 &973837238
 BoxCollider:
@@ -3899,7 +3900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PyramidEntranceController
   barrier: {fileID: 1215510641}
-  openHeight: 4
+  openHeight: 6
   openDuration: 3
 --- !u!65 &1215510643
 BoxCollider:
@@ -4396,7 +4397,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1401073574
 Transform:
   m_ObjectHideFlags: 0
@@ -4505,7 +4506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 0
-  symbol: Ankh
+  symbol: Feather
   puzzleManager: {fileID: 255950850}
 --- !u!1 &1489801688
 GameObject:
@@ -5003,7 +5004,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1538104763
 Transform:
   m_ObjectHideFlags: 0
@@ -5235,7 +5236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatueSymbol
   statueIndex: 2
-  symbol: WrongSymbol
+  symbol: Lotus
   puzzleManager: {fileID: 255950850}
 --- !u!65 &1627255582
 BoxCollider:
@@ -5932,7 +5933,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1899406677
 Transform:
   m_ObjectHideFlags: 0
@@ -6482,7 +6483,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -7577,6 +7578,34 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91638bbec12948da93f6e5a6a41bfaf0, type: 3}
+--- !u!114 &255950853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255950849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e9badcbadc44719fd61858cd47d178, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::StatueQuest
+  statues:
+  - {fileID: 110073307}
+  - {fileID: 102306421}
+  - {fileID: 120403383}
+  relics:
+  - {fileID: 1910765857}
+  - {fileID: 1899406676}
+  - {fileID: 1401073573}
+  models:
+  - {fileID: 3973477737534267403, guid: 9bd727fb261a24e4caa4c25835d0f23a, type: 3}
+  - {fileID: 8454003475461703570, guid: b094e289de7d9c041a3283e16c3a8aa3, type: 3}
+  - {fileID: 398401874437733102, guid: 266e882f5e6163f4489fec3347deb340, type: 3}
+  entrance: {fileID: 1215510642}
+  sequence: {fileID: 1181981496}
+  font: {fileID: 12800000, guid: b4a65a14e9a5aa540a1f9899acccebcc, type: 3}
+  canvas: {fileID: 2041037631}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

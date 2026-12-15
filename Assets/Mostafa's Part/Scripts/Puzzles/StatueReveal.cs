@@ -27,6 +27,18 @@ public class StatueReveal : MonoBehaviour
     {
         if (hiddenSymbol != null)
             hiddenSymbol.SetActive(false);
+
+        // Two of the imported coffins are raw meshes without a collider.
+        if (!statue || !GetComponent<StatuePanelOpener>() || statue.GetComponentInChildren<Collider>()) return;
+        var renderers = statue.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0) return;
+        var bounds = renderers[0].bounds;
+        foreach (var part in renderers) bounds.Encapsulate(part.bounds);
+        var region = new GameObject("Statue interaction");
+        region.transform.position = bounds.center;
+        region.transform.SetParent(statue.transform, true);
+        var box = region.AddComponent<BoxCollider>();
+        box.size = Vector3.Max(bounds.size, new Vector3(.7f,1f,.7f));
     }
 
     public void RevealSymbol()
@@ -59,18 +71,23 @@ public class StatueReveal : MonoBehaviour
         Vector3 targetPosition = startPosition + Vector3.up * disappearHeight;
         float elapsedTime = 0f;
 
+        bool shown = false;
         while (elapsedTime < disappearDuration)
         {
             elapsedTime += Time.deltaTime;
             float progress = Mathf.Clamp01(elapsedTime / disappearDuration);
             statue.transform.position = Vector3.Lerp(startPosition, targetPosition, progress);
 
-            if (elapsedTime >= symbolRevealDelay && !hiddenSymbol.activeSelf)
+            if (!shown && elapsedTime >= symbolRevealDelay)
+            {
                 hiddenSymbol.SetActive(true);
+                shown = true;
+            }
 
             yield return null;
         }
 
+        if (!shown) hiddenSymbol.SetActive(true);
         statue.SetActive(false);
 
         if (puzzleProgress != null)

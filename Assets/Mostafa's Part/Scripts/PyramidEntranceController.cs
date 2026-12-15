@@ -37,7 +37,7 @@ public class PyramidEntranceController : MonoBehaviour
     private IEnumerator OpenBarrier()
     {
         Vector3 startPosition = closedPosition;
-        Vector3 slideDirection = barrier.up;
+        Vector3 slideDirection = Vector3.up; // FBX axes can be rotated relative to the level.
         Vector3 targetPosition = closedPosition + slideDirection * openHeight;
 
         float elapsedTime = 0f;
