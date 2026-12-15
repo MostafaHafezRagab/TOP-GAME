@@ -148,7 +148,8 @@ public sealed class PyramidGuards : MonoBehaviour
             return;
         }
 
-        if (distance > .001f) transform.rotation = Quaternion.LookRotation(delta);
+        // The mummy mesh faces local -Z. Keep pursuit along the player delta.
+        if (distance > .001f) transform.rotation = Quaternion.LookRotation(mummy ? -delta : delta);
         if (distance <= .85f) { DefeatPlayer(); return; }
         if (flash > 0) { Pose(hitReaction ? hitReaction : idle, false); return; }
         if (attackTimer > 0)
