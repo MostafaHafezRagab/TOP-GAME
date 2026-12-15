@@ -108,6 +108,7 @@ public sealed class PyramidGuards : MonoBehaviour
 
     private void DefeatPlayer()
     {
+        if (movement is PlayerMovement pm && pm.PanelOpen) return;
         if (health <= 0 || Time.timeScale == 0 || !gameOver) return;
         if (movement) movement.enabled = false;
         gameOver.DefeatedByGuard();
@@ -123,7 +124,7 @@ public sealed class PyramidGuards : MonoBehaviour
     {
         if (Time.timeScale == 0) return;
         if (!player || !player.gameObject.activeInHierarchy) BindPlayer();
-        if (!player) { Pose(idle); return; }
+        if (!player || (movement is PlayerMovement pm && pm.PanelOpen)) { attackTimer = 0; Pose(idle); return; }
         flash -= Time.deltaTime;
         if (skin) skin.color = flash > 0 ? new Color(1,.15f,.1f) : Color.white;
         if (health <= 0) { Pose(death, false); return; }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(100)]
 public sealed class SicklePickup : MonoBehaviour
 {
     [SerializeField] private Text hint;
@@ -77,21 +78,23 @@ public sealed class SicklePickup : MonoBehaviour
         swing = 0;
     }
 
-    private bool Ready => Time.timeScale > 0 && movement && movement.isActiveAndEnabled;
+    public bool Held => held;
+    private bool Ready => (!(movement is PlayerMovement pm) || (pm.canMove && !pm.PanelOpen && !pm.UsedInput)) && Time.timeScale > 0 && movement && movement.isActiveAndEnabled;
     private bool Nearby => (item.position - transform.position).sqrMagnitude <= pickupRange * pickupRange;
 
     private void Update()
     {
         if (!Ready || !item) return;
+        var pad = (movement as PlayerMovement)?.Pad;
         if (!held)
         {
             item.Rotate(Vector3.up, 45f * Time.deltaTime, Space.World);
-            if (!Nearby || !Input.GetKeyDown(pickupKey)) return;
+            if (!Nearby || (!Input.GetKeyDown(pickupKey) && pad?.Pickup != true)) return;
             held = true;
             item.SetParent(mount, true);
         }
-        if (Input.GetKeyDown(dropKey)) { Place(1.45f); return; }
-        if (swing <= 0 && Input.GetMouseButtonDown(0))
+        else if (Input.GetKeyDown(dropKey) || pad?.Pickup == true) { Place(1.45f); return; }
+        if (swing <= 0 && (pad?.Attack == true || (Input.touchCount == 0 && Input.GetMouseButtonDown(0))))
             swing = Mathf.Max(.1f, swingDuration);
         float impact = Mathf.Max(.1f, swingDuration) * .5f;
         float before = swing;

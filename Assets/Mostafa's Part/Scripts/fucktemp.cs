@@ -6,6 +6,9 @@ public class fucktemp : MonoBehaviour
     public GameObject prefab;       // drag the prefab to instantiate
     public float floorThickness = 0.2f; // fallback if raycast doesn't hit an inner floor
 
+    [Header("Rotation")]
+    public bool applyMinus90Y = true; // toggle -90 deg Y rotation on top of prefab rotation
+
     void Start()
     {
         if (target == null || prefab == null)
@@ -58,10 +61,17 @@ public class fucktemp : MonoBehaviour
             floorTopY = chamberBounds.min.y + floorThickness;
         }
 
-        Vector3 spawnPos = new Vector3(x, floorTopY, z);
-        GameObject instance = Instantiate(prefab, spawnPos, Quaternion.identity);
+        // Start with the prefab's own rotation, then optionally rotate -90 degrees around Y
+        Quaternion spawnRot = prefab.transform.rotation;
+        if (applyMinus90Y)
+        {
+            spawnRot *= Quaternion.Euler(0f, 0f, 0f);
+        }
 
-        // Compute exact distance from instance origin to the bottom of its bounds (works for child or offset pivots)
+        Vector3 spawnPos = new Vector3(x, floorTopY, z);
+        GameObject instance = Instantiate(prefab, spawnPos, spawnRot);
+
+        // Compute bottom offset AFTER rotation so bounds reflect the rotated orientation
         Renderer instanceRenderer = instance.GetComponentInChildren<Renderer>();
         Collider instanceCollider = instance.GetComponentInChildren<Collider>();
 

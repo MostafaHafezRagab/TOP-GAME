@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using TMPro;
 
-// PUT THIS SCRIPT ON THE PLAYER (it needs a Collider on the same object).
+// PUT THIS SCRIPT ON THE PLAYER (the same object that has PlayerMovement and the CharacterController).
 //
 // TAGS (create both in Tag > Add Tag, BEFORE pressing Play):
 //   "Quicksand"  = every sand mesh that should swallow the player (needs its normal Mesh Collider)
@@ -11,13 +11,16 @@ using TMPro;
 //   anything else (pyramid base, walls, fences...) has NO tag and is never an escape spot.
 //
 // HOW IT WORKS
-// 1. CATCH:  rays shoot down from the player's center and from a ring of "feet" points (Raycast, Section 23).
+// 1. CATCH:  rays shoot down from the player's center and from a ring of "feet" points (Raycast).
 //            The player is caught when the surface under his CENTER is Quicksand and no foot is over SafeGround.
 // 2. LOOK:   at that moment we search around him (16 directions) for the NEAREST SafeGround.
 //            Nothing within "Max Escape Distance"  ->  no QTE, he sinks slowly to his death.
 // 3. QTE:    otherwise he must press SPACE (or tap) "Presses Needed" times within "Time Limit".
 // 4. YEET:   success = he is flung to that nearest SafeGround in a low arc, with no control until he lands.
 // 5. FAIL:   time runs out = he dies.
+//
+// WORKS WITH: the first-person PlayerMovement (CharacterController). It switches PlayerMovement's
+// "canMove" / "canLook" flags, so you do NOT need to drag it into "Scripts To Disable".
 public class PlayerQuicksand : MonoBehaviour
 {
     // ===================================================== DEBUG
@@ -25,9 +28,20 @@ public class PlayerQuicksand : MonoBehaviour
     [Tooltip("Draws the detection rays in the Scene view (turn Gizmos on) and prints the distance to SafeGround. GREEN = Quicksand, RED = SafeGround, YELLOW = a surface with NO tag, GREY = nothing there. Turn it off when everything works.")]
     [SerializeField] private bool showDebugRays = true;
 
+    // ===================================================== PLAYER CONTROLLER LINK
+    [Header("Player controller link")]
+    [Tooltip("The first-person controller (PlayerMovement). Leave EMPTY and it is found automatically on this same object.")]
+    [SerializeField] private PlayerMovement playerMovement;
+
+    [Tooltip("OFF = you can still turn the camera with the mouse while stuck (recommended, feels better). ON = the camera is frozen while stuck or flying.")]
+    [SerializeField] private bool freezeLookWhileStuck = false;
+
+    [Tooltip("ON = the camera freezes when the player dies, so you cannot look around under the sand.")]
+    [SerializeField] private bool freezeLookOnDeath = true;
+
     // ===================================================== DETECTION
     [Header("Detection: when does the sand catch me?")]
-    [Tooltip("How far ABOVE the sand surface the player can be and still get caught. Too small: the sand misses you while you run over bumps. Too big: you get caught in the middle of a jump.")]
+    [Tooltip("How far ABOVE the sand surface the player's feet can be and still get caught. Too small: the sand misses you while you run over bumps. Too big: you get caught in the middle of a jump.")]
     [SerializeField] private float catchHeight = 0.3f;
 
     [Range(0.1f, 0.95f)]
@@ -47,7 +61,7 @@ public class PlayerQuicksand : MonoBehaviour
 
     // ===================================================== SINKING
     [Header("Sinking")]
-    [Tooltip("How deep the player is when the time runs out (units).")]
+    [Tooltip("How deep the player is when the time runs out (units). The camera sits about 1.7 above the feet, so 1.5 leaves the eyes just above the sand.")]
     [SerializeField] private float sinkDepth = 1.5f;
 
     [Tooltip("How much each press pulls the player back up (units).")]
@@ -93,18 +107,18 @@ public class PlayerQuicksand : MonoBehaviour
     [Tooltip("How many seconds the slow death takes.")]
     [SerializeField] private float doomedSinkTime = 5f;
 
-    [Tooltip("How deep the player is when the slow death ends (units).")]
+    [Tooltip("How deep the player is when the slow death ends (units). More than Sink Depth puts the camera under the sand.")]
     [SerializeField] private float doomedDepth = 2f;
 
     // ===================================================== HOOKS
     [Header("Hooks")]
-    [Tooltip("Drag here every script that must stop while the player is stuck or flying (movement, jump...). Do NOT put this script in the list.")]
+    [Tooltip("Extra scripts that must stop while the player is stuck or flying. PlayerMovement is handled automatically, so leave this EMPTY for the first-person controller. Do NOT put this script in the list.")]
     [SerializeField] private MonoBehaviour[] scriptsToDisable;
 
     [Tooltip("Optional on-screen text (TextMeshPro) for the QTE prompt.")]
     [SerializeField] private TMP_Text promptText;
 
-    // Hook sounds, effects or a Game Over panel here in the Inspector (Section 27)
+    // Hook sounds, effects or a Game Over panel here in the Inspector
     public UnityEvent onStuck;
     public UnityEvent onDoomed;
     public UnityEvent onYeet;
@@ -112,9 +126,9 @@ public class PlayerQuicksand : MonoBehaviour
     public UnityEvent onDeath;
 
     // ===================================================== PRIVATE STATE
-    private Rigidbody rb;
-    private CharacterController characterController;
-    private Collider playerCollider;
+    private Rigidbody rb;                              // only used by the old sphere test, can be missing
+    private CharacterController characterController;   // the first-person body
+    private Collider playerCollider;                   // fallback body for objects without a CharacterController
     private RigidbodyConstraints originalConstraints;
 
     private bool isStuck = false;        // sinking (QTE or slow death)
@@ -131,7 +145,7 @@ public class PlayerQuicksand : MonoBehaviour
     private float groundY;               // height of the sand surface under us
     private float pivotHeight;           // how high the player's pivot sits above the ground
 
-    // Measured once from the collider, so it works for a sphere, a capsule, a character...
+    // Body measurements. With a CharacterController they are re-read every frame (crouching changes them).
     private Vector3 centerOffset;
     private float halfHeight;
     private float bodyRadius;
@@ -143,6 +157,9 @@ public class PlayerQuicksand : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         characterController = GetComponent<CharacterController>();
         playerCollider = GetComponent<Collider>();
+
+        if (playerMovement == null)
+            playerMovement = GetComponent<PlayerMovement>();
 
         // 8 flat directions around the feet
         footDirections = new Vector3[]
@@ -156,23 +173,39 @@ public class PlayerQuicksand : MonoBehaviour
 
     private void Start()
     {
-        if (playerCollider == null)
+        if (characterController == null && playerCollider == null)
         {
-            Debug.LogError("PlayerQuicksand needs a Collider on the player.");
+            Debug.LogError("PlayerQuicksand needs a CharacterController (or a Collider) on the player.");
             enabled = false;
             return;
         }
 
-        // Measure the player's size ONCE. (A collider's bounds can lag behind Transform moves,
-        // so we don't read them every frame. SyncTransforms makes sure they are up to date now.)
-        Physics.SyncTransforms();
-        Bounds b = playerCollider.bounds;
-        centerOffset = b.center - transform.position;
-        halfHeight = b.extents.y;
-        bodyRadius = Mathf.Min(b.extents.x, b.extents.z);
-        footRadius = bodyRadius * footSize;
+        if (characterController == null)
+        {
+            // No CharacterController: measure the collider ONCE. (A collider's bounds can lag behind
+            // Transform moves, so SyncTransforms makes sure they are up to date now.)
+            Physics.SyncTransforms();
+            Bounds b = playerCollider.bounds;
+            centerOffset = b.center - transform.position;
+            halfHeight = b.extents.y;
+            bodyRadius = Mathf.Min(b.extents.x, b.extents.z);
+        }
 
+        RefreshBody();
         ClearPrompt();
+    }
+
+    // With a CharacterController we read its live size, because PlayerMovement changes it when crouching.
+    private void RefreshBody()
+    {
+        if (characterController != null)
+        {
+            centerOffset = characterController.center;
+            halfHeight = characterController.height * 0.5f;
+            bodyRadius = characterController.radius;
+        }
+
+        footRadius = bodyRadius * footSize;
     }
 
     private void Update()
@@ -224,6 +257,7 @@ public class PlayerQuicksand : MonoBehaviour
 
     private void CheckForQuicksand()
     {
+        RefreshBody();
         Vector3 center = transform.position + centerOffset;
 
         // The surface under the player's CENTER must be Quicksand
@@ -295,6 +329,11 @@ public class PlayerQuicksand : MonoBehaviour
     {
         isStuck = true;
 
+        // FIRST switch the CharacterController off. A CharacterController ignores (and undoes)
+        // transform.position changes while it is enabled.
+        if (characterController != null)
+            characterController.enabled = false;
+
         // Sit exactly on the sand surface (removes any small gap, so no floating)
         startPosition = transform.position;
         float gap = centerHit.distance - halfHeight;
@@ -312,10 +351,7 @@ public class PlayerQuicksand : MonoBehaviour
         timer = isDoomed ? doomedSinkTime : timeLimit;
         pressCount = 0;
 
-        SetScriptsEnabled(false);   // no walking or jumping while stuck
-
-        if (characterController != null)
-            characterController.enabled = false;   // lets us move the transform directly
+        SetPlayerControl(false);   // no walking or jumping while stuck
 
         if (rb != null)
         {
@@ -443,7 +479,7 @@ public class PlayerQuicksand : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
             return true;
 
-        // Mobile: a tap anywhere on the screen counts too (Section 22)
+        // Mobile: a tap anywhere on the screen counts too
         if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
             return true;
 
@@ -480,7 +516,7 @@ public class PlayerQuicksand : MonoBehaviour
         StartCoroutine(YeetRoutine(from, to, duration));
     }
 
-    // Moves the player along a low arc from 'from' to 'to'. He has no control until it ends (Coroutine, Section 20).
+    // Moves the player along a low arc from 'from' to 'to'. He has no control until it ends (Coroutine).
     private IEnumerator YeetRoutine(Vector3 from, Vector3 to, float duration)
     {
         float elapsed = 0f;
@@ -506,13 +542,18 @@ public class PlayerQuicksand : MonoBehaviour
         isYeeting = false;
         cooldownTimer = safeTimeAfterLanding;
 
+        // The CharacterController comes back on AFTER the position is final
         if (characterController != null)
             characterController.enabled = true;
 
         if (rb != null)
             rb.constraints = originalConstraints;
 
-        SetScriptsEnabled(true);   // control comes back only now
+        // Forget the old fall speed, otherwise a fall that started before the sand carries over
+        if (playerMovement != null)
+            playerMovement.ResetVelocity();
+
+        SetPlayerControl(true);   // control comes back only now
         onEscaped?.Invoke();
         Debug.Log("You landed on solid ground.");
     }
@@ -525,7 +566,10 @@ public class PlayerQuicksand : MonoBehaviour
         isDead = true;
         transform.position = startPosition + Vector3.down * finalDepth;
 
-        // The scripts stay disabled and the body stays frozen, so the player stays under the sand
+        // Movement stays blocked and the body stays frozen, so the player stays under the sand
+        if (playerMovement != null && freezeLookOnDeath)
+            playerMovement.canLook = false;
+
         ClearPrompt();
         onDeath?.Invoke();
         Debug.Log("YOU DIED: The sands have swallowed you whole... the dead do not return.");
@@ -533,8 +577,22 @@ public class PlayerQuicksand : MonoBehaviour
 
     // ===================================================== HELPERS
 
+    // Turns player control on or off: PlayerMovement's switches plus any extra scripts in the list
+    private void SetPlayerControl(bool allowed)
+    {
+        if (playerMovement != null)
+        {
+            playerMovement.canMove = allowed;
+            playerMovement.canLook = allowed || !freezeLookWhileStuck;
+        }
+
+        SetScriptsEnabled(allowed);
+    }
+
     private void SetScriptsEnabled(bool value)
     {
+        if (scriptsToDisable == null) return;
+
         for (int i = 0; i < scriptsToDisable.Length; i++)
         {
             if (scriptsToDisable[i] != null)

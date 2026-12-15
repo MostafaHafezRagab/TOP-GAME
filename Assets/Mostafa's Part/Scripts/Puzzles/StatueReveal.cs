@@ -19,7 +19,7 @@ public class StatueReveal : MonoBehaviour
     [Header("Animation Settings")]
     [SerializeField, Min(0f)] private float disappearDuration = 2f;
     [SerializeField] private float disappearHeight = 2f;
-    [SerializeField, Min(0f)] private float symbolRevealDelay = 0.5f;
+    [SerializeField, Min(0f)] private float symbolRevealDelay = 0.1f;
 
     private bool isRevealed;
 
@@ -64,15 +64,14 @@ public class StatueReveal : MonoBehaviour
             elapsedTime += Time.deltaTime;
             float progress = Mathf.Clamp01(elapsedTime / disappearDuration);
             statue.transform.position = Vector3.Lerp(startPosition, targetPosition, progress);
+
+            if (elapsedTime >= symbolRevealDelay && !hiddenSymbol.activeSelf)
+                hiddenSymbol.SetActive(true);
+
             yield return null;
         }
 
         statue.SetActive(false);
-
-        if (symbolRevealDelay > 0f)
-            yield return new WaitForSeconds(symbolRevealDelay);
-
-        hiddenSymbol.SetActive(true);
 
         if (puzzleProgress != null)
             puzzleProgress.RegisterSymbol(statueIndex, revealedSymbol);

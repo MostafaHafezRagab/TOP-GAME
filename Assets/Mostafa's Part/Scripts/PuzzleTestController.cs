@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PuzzleTestController : MonoBehaviour
 {
+    [SerializeField] private PuzzleManager puzzleManager;
+
     [Header("Statue 01 Options")]
     [SerializeField] private StatueSymbol statue01Correct;
     [SerializeField] private StatueSymbol statue01Wrong1;
@@ -23,6 +25,9 @@ public class PuzzleTestController : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Backspace))
+            puzzleManager.ResetPuzzle();
+
         if (Input.GetKeyDown(KeyCode.Alpha1))
             statue01Correct.SelectStatue();
 

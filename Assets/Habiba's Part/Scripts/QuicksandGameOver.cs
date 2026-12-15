@@ -74,7 +74,8 @@ public sealed class QuicksandGameOver : MonoBehaviour
         // Other levels reuse the same editable prefab when no scene instance exists.
         if (!screen)
             screen = Instantiate(Resources.Load<GameObject>("GameOverCanvas"));
-        var button = screen.GetComponentInChildren<Button>(true);
+        var button = screen.transform.Find("Panel/Restart Button")?.GetComponent<Button>();
+        var menu = screen.transform.Find("Panel/Main Menu Button")?.GetComponent<Button>();
         if (!button)
         {
             Debug.LogError("GameOverCanvas needs a Restart button.", screen);
@@ -93,6 +94,17 @@ public sealed class QuicksandGameOver : MonoBehaviour
 
         screen.SetActive(true);
         button.onClick.AddListener(Restart);
+        if (menu) menu.onClick.AddListener(ReturnToMenu);
+    }
+
+    private void ReturnToMenu()
+    {
+        if (restarting) return;
+        restarting = true;
+        Time.timeScale = 1;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        SceneManager.LoadScene("MainMenu");
     }
 
     private void Restart()

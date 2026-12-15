@@ -15,26 +15,34 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private StatueReveal[] statuesToReveal = new StatueReveal[StatueCount];
 
     private readonly string[] selectedSymbols = new string[StatueCount];
-    private readonly bool[] statueSelected = new bool[StatueCount];
+    private readonly int[] selectionOrder = new int[StatueCount];
+
+    private int selectionCount;
+
+    private int failedAttempts;
+    private bool biggerEventTriggered;
+    public int FailedAttempts => failedAttempts;
+
     private bool puzzleSolved;
 
     [Header("Puzzle Events")]
     public UnityEvent onPuzzleSolved;
+    public UnityEvent onAttemptFailed;
+    public UnityEvent onThreeFailures;
 
     public void SelectSymbol(int statueIndex, string symbol)
     {
-        if (puzzleSolved)
-            return;
+        if (puzzleSolved) return;
 
         if (statueIndex < 0 || statueIndex >= StatueCount)
         {
-            Debug.LogWarning("PuzzleManager received an invalid statue index.", this);
+            Debug.LogWarning("Invalid statue index.", this);
             return;
         }
 
         if (string.IsNullOrWhiteSpace(symbol))
         {
-            Debug.LogWarning("A statue cannot submit an empty symbol.", this);
+            Debug.LogWarning("Symbol cannot be empty.", this);
             return;
         }
 
@@ -44,10 +52,20 @@ public class PuzzleManager : MonoBehaviour
             return;
         }
 
-        selectedSymbols[statueIndex] = symbol;
-        statueSelected[statueIndex] = true;
+        // Record the statue's position in the sequence only on its first selection.
+        if (selectionOrder[statueIndex] == 0)
+        {
+            selectionCount++;
+            selectionOrder[statueIndex] = selectionCount;
+        }
 
-        CheckPuzzle();
+        // Always overwrite the previous symbol selection for this statue.
+        selectedSymbols[statueIndex] = symbol;
+
+        Debug.Log("Statue " + (statueIndex + 1) + " selected: " + symbol, this);
+
+        if (selectionCount == StatueCount)
+            CheckPuzzle();
     }
 
     private bool HasValidCorrectSymbols()
@@ -66,20 +84,47 @@ public class PuzzleManager : MonoBehaviour
 
     private void CheckPuzzle()
     {
+        bool correctOrder = true;
+        bool correctSymbolsSelected = true;
+
+        // Check whether the statues were selected in the correct order.
         for (int i = 0; i < StatueCount; i++)
         {
-            if (!statueSelected[i])
-                return;
+            if (selectionOrder[i] != i + 1)
+            {
+                correctOrder = false;
+                break;
+            }
         }
 
+        // Check whether the selected symbols are correct.
         for (int i = 0; i < StatueCount; i++)
         {
             if (!string.Equals(selectedSymbols[i], correctSymbols[i], StringComparison.Ordinal))
             {
-                Debug.Log("Incorrect symbols. Try again.", this);
-                ResetPuzzle();
-                return;
+                correctSymbolsSelected = false;
+                break;
             }
+        }
+
+        if (!correctOrder || !correctSymbolsSelected)
+        {
+            failedAttempts = Mathf.Min(failedAttempts + 1, 3);
+
+            Debug.Log("Puzzle attempt failed. Failed attempts: " + failedAttempts, this);
+            onAttemptFailed?.Invoke();
+            Debug.Log("Ordinary failure event triggered.", this);
+
+
+            if (failedAttempts == 3 && !biggerEventTriggered)
+            {
+                biggerEventTriggered = true;
+                Debug.Log("Three failed attempts! Bigger event should happen here later.", this);
+                onThreeFailures?.Invoke();
+            }
+
+            ResetPuzzle();
+            return;
         }
 
         SolvePuzzle();
@@ -108,7 +153,11 @@ public class PuzzleManager : MonoBehaviour
         for (int i = 0; i < StatueCount; i++)
         {
             selectedSymbols[i] = null;
-            statueSelected[i] = false;
+            selectionOrder[i] = 0;
         }
+
+        selectionCount = 0;
+
+        Debug.Log("Puzzle selections reset.", this);
     }
 }
