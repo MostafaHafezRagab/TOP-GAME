@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Mostafa's Part/Levels/Test Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/MainMenu/MainMenu.unity
+    guid: 9e63c885d764c6f48828ceb76c9d1276
+  - enabled: 1
+    path: Assets/Mostafa's Part/Levels/Zone 1/Act 1/ActScene.unity
+    guid: b855dac7e3878f34f991698f56127a02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

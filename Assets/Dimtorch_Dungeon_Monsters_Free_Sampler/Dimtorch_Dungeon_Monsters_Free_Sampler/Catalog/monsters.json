@@ -1,0 +1,299 @@
+{
+ "pack": "Dimtorch Dungeon Monsters",
+ "version": "v1.0",
+ "units": "meters, +Y up, faces +Z, clips at 30 fps in place",
+ "size": "height_m: rest pose (upright); idle_height_m: first frame of Idle",
+ "hit_seconds": "seconds into the clip when the blow lands or the spell / arrow leaves",
+ "monsters": [
+  {
+   "key": "skeleton_warrior",
+   "name": "Skeleton Warrior",
+   "kind": "humanoid",
+   "size": "1.83 m tall",
+   "height_m": 1.83,
+   "idle_height_m": 1.78,
+   "width_m": 0.63,
+   "length_m": 0.67,
+   "triangles": 1703,
+   "joints": 23,
+   "bones_per_vertex_max": 1,
+   "humanoid_bone_names": true,
+   "skins": [
+    "bone",
+    "grave"
+   ],
+   "skin_descriptions": {
+    "bone": "ivory bone, rusty iron, faded red-brown cloth",
+    "grave": "earth-stained bone with moss, blackened iron, gray-green rags"
+   },
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 3.2,
+     "frames": 96,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.2,
+     "frames": 36,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.7,
+     "frames": 21,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 1.0,
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "hit_seconds": [
+      0.52
+     ]
+    },
+    {
+     "name": "Attack2",
+     "seconds": 0.9,
+     "frames": 27,
+     "fps": 30,
+     "loop": false,
+     "hit_seconds": [
+      0.42
+     ]
+    },
+    {
+     "name": "Hit",
+     "seconds": 0.5,
+     "frames": 15,
+     "fps": 30,
+     "loop": false
+    },
+    {
+     "name": "Death",
+     "seconds": 2.0,
+     "frames": 60,
+     "fps": 30,
+     "loop": false
+    },
+    {
+     "name": "Block",
+     "seconds": 0.8,
+     "frames": 24,
+     "fps": 30,
+     "loop": false
+    }
+   ],
+   "speeds_m_per_s": {
+    "walk": 0.59,
+    "run": 2.03
+   },
+   "attack_range_m": 1.4,
+   "notes": [],
+   "description": "Armored skeleton soldier from a forgotten crypt: ember-lit eye sockets, a dented iron cap, a notched short sword and a battered round shield. Slashes, shield-bashes, blocks and collapses into a heap of bones.",
+   "files": [
+    "skeleton_warrior_bone.glb",
+    "skeleton_warrior_grave.glb",
+    "skeleton_warrior.fbx",
+    "skeleton_warrior_bone.png",
+    "skeleton_warrior_grave.png"
+   ]
+  },
+  {
+   "key": "goblin",
+   "name": "Goblin",
+   "kind": "humanoid",
+   "size": "1.15 m upright, 1.06 m in its Idle stance",
+   "height_m": 1.15,
+   "idle_height_m": 1.06,
+   "width_m": 0.66,
+   "length_m": 0.51,
+   "triangles": 1999,
+   "joints": 24,
+   "bones_per_vertex_max": 3,
+   "humanoid_bone_names": true,
+   "skins": [
+    "green",
+    "cave"
+   ],
+   "skin_descriptions": {
+    "green": "olive skin, brown hide loincloth and shoulder guard, rusty iron, amber eyes",
+    "cave": "pale gray-violet skin, black rags, blackened iron plate, pale cyan eyes"
+   },
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 2.8,
+     "frames": 84,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 1.0,
+     "frames": 30,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.6,
+     "frames": 18,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 0.9,
+     "frames": 27,
+     "fps": 30,
+     "loop": false,
+     "hit_seconds": [
+      0.42
+     ]
+    },
+    {
+     "name": "Attack2",
+     "seconds": 0.7,
+     "frames": 21,
+     "fps": 30,
+     "loop": false,
+     "hit_seconds": [
+      0.3
+     ]
+    },
+    {
+     "name": "Hit",
+     "seconds": 0.5,
+     "frames": 15,
+     "fps": 30,
+     "loop": false
+    },
+    {
+     "name": "Death",
+     "seconds": 1.9,
+     "frames": 57,
+     "fps": 30,
+     "loop": false
+    },
+    {
+     "name": "Taunt",
+     "seconds": 2.2,
+     "frames": 66,
+     "fps": 30,
+     "loop": false
+    }
+   ],
+   "speeds_m_per_s": {
+    "walk": 0.53,
+    "run": 1.84
+   },
+   "attack_range_m": 1.1,
+   "notes": [],
+   "description": "Hunched cave goblin with long notched ears, glowing eyes and a tusked underbite; hacks with a heavy cleaver, stabs with an off-hand dagger, cackles and waves its blade to taunt.",
+   "files": [
+    "goblin_green.glb",
+    "goblin_cave.glb",
+    "goblin.fbx",
+    "goblin_green.png",
+    "goblin_cave.png"
+   ]
+  },
+  {
+   "key": "giant_rat",
+   "name": "Giant Rat",
+   "kind": "beast",
+   "size": "1.68 m long with the tail, 0.43 m high",
+   "height_m": 0.43,
+   "idle_height_m": 0.42,
+   "width_m": 0.3,
+   "length_m": 1.68,
+   "triangles": 1033,
+   "joints": 24,
+   "bones_per_vertex_max": 3,
+   "humanoid_bone_names": false,
+   "skins": [
+    "brown",
+    "plague"
+   ],
+   "skin_descriptions": {
+    "brown": "dark brown fur, paler belly, pink-gray skin, red eyes",
+    "plague": "sickly gray-ochre fur, bald diseased patches, weeping sores and boils, yellow eyes"
+   },
+   "clips": [
+    {
+     "name": "Idle",
+     "seconds": 3.0,
+     "frames": 90,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Walk",
+     "seconds": 0.6,
+     "frames": 18,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Run",
+     "seconds": 0.867,
+     "frames": 26,
+     "fps": 30,
+     "loop": true
+    },
+    {
+     "name": "Attack",
+     "seconds": 1.0,
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "hit_seconds": [
+      0.46
+     ]
+    },
+    {
+     "name": "Hit",
+     "seconds": 0.467,
+     "frames": 14,
+     "fps": 30,
+     "loop": false
+    },
+    {
+     "name": "Death",
+     "seconds": 1.8,
+     "frames": 54,
+     "fps": 30,
+     "loop": false
+    },
+    {
+     "name": "Sniff",
+     "seconds": 2.8,
+     "frames": 84,
+     "fps": 30,
+     "loop": true
+    }
+   ],
+   "speeds_m_per_s": {
+    "walk": 0.47,
+    "run": 1.87
+   },
+   "attack_range_m": 1.52,
+   "notes": [],
+   "description": "Dog-sized cellar rat with a bristled arched back, chisel incisors, glowing eyes and a long scaly tail: scurries, bounds, lunges to bite and rears up to sniff the air.",
+   "files": [
+    "giant_rat_brown.glb",
+    "giant_rat_plague.glb",
+    "giant_rat.fbx",
+    "giant_rat_brown.png",
+    "giant_rat_plague.png"
+   ]
+  }
+ ]
+}

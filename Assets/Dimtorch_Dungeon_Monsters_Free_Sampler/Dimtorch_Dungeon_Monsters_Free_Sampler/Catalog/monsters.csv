@@ -1,0 +1,4 @@
+key,name,kind,size,height_m,idle_height_m,triangles,joints,skins,walk_m_s,run_m_s,other_speeds,attack_range_m,hit_times,clips
+skeleton_warrior,Skeleton Warrior,humanoid,1.83 m tall,1.83,1.78,1703,23,bone grave,0.59,2.03,,1.4,Attack hit 0.52s; Attack2 hit 0.42s,Idle 3.20s loop; Walk 1.20s loop; Run 0.70s loop; Attack 1.00s; Attack2 0.90s; Hit 0.50s; Death 2.00s; Block 0.80s
+goblin,Goblin,humanoid,"1.15 m upright, 1.06 m in its Idle stance",1.15,1.06,1999,24,green cave,0.53,1.84,,1.1,Attack hit 0.42s; Attack2 hit 0.30s,Idle 2.80s loop; Walk 1.00s loop; Run 0.60s loop; Attack 0.90s; Attack2 0.70s; Hit 0.50s; Death 1.90s; Taunt 2.20s
+giant_rat,Giant Rat,beast,"1.68 m long with the tail, 0.43 m high",0.43,0.42,1033,24,brown plague,0.47,1.87,,1.52,Attack hit 0.46s,Idle 3.00s loop; Walk 0.60s loop; Run 0.87s loop; Attack 1.00s; Hit 0.47s; Death 1.80s; Sniff 2.80s loop

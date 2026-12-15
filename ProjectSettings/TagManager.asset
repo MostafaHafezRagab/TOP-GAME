@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Quicksand
   - SafeGround
+  - Panel
   layers:
   - Default
   - TransparentFX

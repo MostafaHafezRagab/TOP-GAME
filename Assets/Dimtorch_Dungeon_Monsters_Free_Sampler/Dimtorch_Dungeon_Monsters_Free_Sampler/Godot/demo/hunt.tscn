@@ -1,0 +1,1464 @@
+[gd_scene load_steps=55 format=3]
+
+[ext_resource type="Script" path="res://demo/hunt.gd" id="1"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/02_Floors_Ceilings/floor_cobble_small.tres" id="2"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/01_Dungeon_Walls/dungeon_wall_rubble.tres" id="3"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/05_Wood_Metal/wood_planks_rough_wall.tres" id="4"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/01_Dungeon_Walls/dungeon_wall_blocks.tres" id="5"]
+[ext_resource type="Texture2D" path="res://textures/05_Wood_Metal/iron_rusty.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/05_Wood_Metal/iron_rusty_n.png" id="7"]
+[ext_resource type="PackedScene" path="res://decals/quad/decal_crack_small.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://decals/quad/decal_cobweb_corner.tscn" id="9"]
+[ext_resource type="Shader" path="res://shaders/anim_strip_blend.gdshader" id="10"]
+[ext_resource type="Texture2D" path="res://textures/07_Magic_Hazard/torch_flame_strip.png" id="11"]
+[ext_resource type="Script" path="res://demo/flicker_light.gd" id="12"]
+[ext_resource type="PackedScene" path="res://demo/hunt_player.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://monsters/skeleton_warrior/skeleton_warrior.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://monsters/giant_rat/giant_rat.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://monsters/goblin/goblin.tscn" id="16"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.018, 0.015, 0.014, 1.0)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.48, 0.44, 1.0)
+ambient_light_energy = 0.22
+reflected_light_source = 1
+tonemap_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.018, 0.015, 0.014, 1.0)
+fog_density = 1.0
+fog_depth_begin = 4.0
+fog_depth_end = 24.0
+fog_depth_curve = 1.0
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.1
+cell_height = 0.1
+agent_height = 1.8
+agent_radius = 0.3
+agent_max_climb = 0.2
+filter_baking_aabb = AABB(-1.0, -1, -1.0, 20.0, 4, 26.0)
+
+[sub_resource type="BoxMesh" id="box_6_0_0_2_2_0_2_0"]
+size = Vector3(6.0, 0.2, 2.0)
+subdivide_width = 2
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_6_0_0_2_2_0_2_0"]
+size = Vector3(6.0, 0.2, 2.0)
+
+[sub_resource type="BoxMesh" id="box_14_0_0_2_2_0_2_0"]
+size = Vector3(14.0, 0.2, 2.0)
+subdivide_width = 6
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_14_0_0_2_2_0_2_0"]
+size = Vector3(14.0, 0.2, 2.0)
+
+[sub_resource type="BoxMesh" id="box_2_0_0_2_2_0_2_0"]
+size = Vector3(2.0, 0.2, 2.0)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_2_0_0_2_2_0_2_0"]
+size = Vector3(2.0, 0.2, 2.0)
+
+[sub_resource type="BoxMesh" id="box_10_0_3_4_2_0_2_0"]
+size = Vector3(10.0, 3.4, 2.0)
+subdivide_width = 4
+subdivide_height = 1
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_10_0_3_4_2_0_2_0"]
+size = Vector3(10.0, 3.4, 2.0)
+
+[sub_resource type="BoxMesh" id="box_6_0_3_4_2_0_2_0"]
+size = Vector3(6.0, 3.4, 2.0)
+subdivide_width = 2
+subdivide_height = 1
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_6_0_3_4_2_0_2_0"]
+size = Vector3(6.0, 3.4, 2.0)
+
+[sub_resource type="BoxMesh" id="box_2_0_3_4_2_0_2_0"]
+size = Vector3(2.0, 3.4, 2.0)
+subdivide_width = 0
+subdivide_height = 1
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_2_0_3_4_2_0_2_0"]
+size = Vector3(2.0, 3.4, 2.0)
+
+[sub_resource type="BoxMesh" id="box_4_0_3_4_2_0_2_0"]
+size = Vector3(4.0, 3.4, 2.0)
+subdivide_width = 1
+subdivide_height = 1
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_4_0_3_4_2_0_2_0"]
+size = Vector3(4.0, 3.4, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_iron_rusty_l_None_None_None"]
+resource_name = "iron_rusty"
+albedo_texture = ExtResource("6")
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("7")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = false
+texture_filter = 2
+
+[sub_resource type="BoxMesh" id="box_0_035_2_6_0_035_0"]
+size = Vector3(0.035, 2.6, 0.035)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxMesh" id="box_2_0_0_06_0_06_0"]
+size = Vector3(2.0, 0.06, 0.06)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="bars_2_0_2_6"]
+size = Vector3(2.0, 2.6, 0.08)
+
+[sub_resource type="BoxMesh" id="box_0_5_0_06_0_06_0"]
+size = Vector3(0.5, 0.06, 0.06)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="bars_0_5_2_6"]
+size = Vector3(0.5, 2.6, 0.08)
+
+[sub_resource type="BoxMesh" id="box_0_035_2_3_0_035_0"]
+size = Vector3(0.035, 2.3, 0.035)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxMesh" id="box_1_0_0_05_0_05_0"]
+size = Vector3(1.0, 0.05, 0.05)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="StandardMaterial3D" id="plain_iron_dark"]
+resource_name = "iron_dark"
+albedo_color = Color(0.1, 0.09, 0.085, 1.0)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="plain_wood_dark"]
+resource_name = "wood_dark"
+albedo_color = Color(0.2, 0.13, 0.08, 1.0)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="plain_torch_head"]
+resource_name = "torch_head"
+albedo_color = Color(0.25, 0.12, 0.05, 1.0)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1.0, 0.56, 0.24, 1.0)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="BoxMesh" id="box_0_1_0_16_0_12_0"]
+size = Vector3(0.1, 0.16, 0.12)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="CylinderMesh" id="torch_stick"]
+top_radius = 0.05
+bottom_radius = 0.035
+height = 0.5
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="torch_cap"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.1
+radial_segments = 6
+rings = 0
+
+[sub_resource type="QuadMesh" id="torch_flame_quad"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="flame_100"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 1.0
+
+[sub_resource type="ShaderMaterial" id="flame_101"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 1.37
+
+[sub_resource type="ShaderMaterial" id="flame_102"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 1.74
+
+[sub_resource type="ShaderMaterial" id="flame_103"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 2.11
+
+[sub_resource type="ShaderMaterial" id="flame_104"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 2.48
+
+[sub_resource type="ShaderMaterial" id="flame_105"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 2.85
+
+[sub_resource type="ShaderMaterial" id="flame_106"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("10")
+shader_parameter/strip_texture = ExtResource("11")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 0.22
+
+[node name="Hunt" type="Node3D"]
+script = ExtResource("1")
+level_name = "The cell block"
+scene_keys = PackedStringArray("res://demo/showcase.tscn", "res://demo/hunt.tscn")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh")
+
+[node name="Level" type="Node3D" parent="Navigation"]
+
+[node name="FloorCells" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 3.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCells"]
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCells"]
+shape = SubResource("shape_box_6_0_0_2_2_0_2_0")
+
+[node name="CeilingCells" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 3.0)
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="FloorCells2" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 5.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCells2"]
+mesh = SubResource("box_14_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCells2"]
+shape = SubResource("shape_box_14_0_0_2_2_0_2_0")
+
+[node name="CeilingCells2" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 5.0)
+mesh = SubResource("box_14_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="FloorCells3" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 7.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCells3"]
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCells3"]
+shape = SubResource("shape_box_6_0_0_2_2_0_2_0")
+
+[node name="CeilingCells3" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 7.0)
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="FloorCells4" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 9.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCells4"]
+mesh = SubResource("box_14_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCells4"]
+shape = SubResource("shape_box_14_0_0_2_2_0_2_0")
+
+[node name="CeilingCells4" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 9.0)
+mesh = SubResource("box_14_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="FloorCells5" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 11.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCells5"]
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCells5"]
+shape = SubResource("shape_box_6_0_0_2_2_0_2_0")
+
+[node name="CeilingCells5" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 11.0)
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="FloorCorridor" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 13.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCorridor"]
+mesh = SubResource("box_2_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCorridor"]
+shape = SubResource("shape_box_2_0_0_2_2_0_2_0")
+
+[node name="CeilingCorridor" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 13.0)
+mesh = SubResource("box_2_0_0_2_2_0_2_0")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="FloorCorridor2" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 15.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCorridor2"]
+mesh = SubResource("box_2_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCorridor2"]
+shape = SubResource("shape_box_2_0_0_2_2_0_2_0")
+
+[node name="CeilingCorridor2" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 15.0)
+mesh = SubResource("box_2_0_0_2_2_0_2_0")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="FloorCorridor3" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 17.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorCorridor3"]
+mesh = SubResource("box_2_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorCorridor3"]
+shape = SubResource("shape_box_2_0_0_2_2_0_2_0")
+
+[node name="CeilingCorridor3" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 17.0)
+mesh = SubResource("box_2_0_0_2_2_0_2_0")
+material_override = ExtResource("4")
+cast_shadow = 0
+
+[node name="FloorStart" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 19.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorStart"]
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorStart"]
+shape = SubResource("shape_box_6_0_0_2_2_0_2_0")
+
+[node name="CeilingStart" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 19.0)
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="FloorStart2" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, -0.1, 21.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/FloorStart2"]
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("2")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/FloorStart2"]
+shape = SubResource("shape_box_6_0_0_2_2_0_2_0")
+
+[node name="CeilingStart2" type="MeshInstance3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 3.1, 21.0)
+mesh = SubResource("box_6_0_0_2_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Wall" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 1.5, 1.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall"]
+mesh = SubResource("box_10_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall"]
+shape = SubResource("shape_box_10_0_3_4_2_0_2_0")
+
+[node name="Wall2" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0, 1.5, 3.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall2"]
+mesh = SubResource("box_6_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall2"]
+shape = SubResource("shape_box_6_0_3_4_2_0_2_0")
+
+[node name="Wall3" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 15.0, 1.5, 3.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall3"]
+mesh = SubResource("box_6_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall3"]
+shape = SubResource("shape_box_6_0_3_4_2_0_2_0")
+
+[node name="Wall4" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.5, 5.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall4"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall4"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall5" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 17.0, 1.5, 5.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall5"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall5"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall6" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0, 1.5, 7.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall6"]
+mesh = SubResource("box_6_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall6"]
+shape = SubResource("shape_box_6_0_3_4_2_0_2_0")
+
+[node name="Wall7" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 15.0, 1.5, 7.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall7"]
+mesh = SubResource("box_6_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall7"]
+shape = SubResource("shape_box_6_0_3_4_2_0_2_0")
+
+[node name="Wall8" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.5, 9.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall8"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall8"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall9" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 17.0, 1.5, 9.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall9"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall9"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall10" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0, 1.5, 11.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall10"]
+mesh = SubResource("box_6_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall10"]
+shape = SubResource("shape_box_6_0_3_4_2_0_2_0")
+
+[node name="Wall11" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 15.0, 1.5, 11.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall11"]
+mesh = SubResource("box_6_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall11"]
+shape = SubResource("shape_box_6_0_3_4_2_0_2_0")
+
+[node name="Wall12" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 5.0, 1.5, 13.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall12"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall12"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall13" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 7.0, 1.5, 13.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall13"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall13"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall14" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.0, 1.5, 13.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall14"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall14"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall15" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.0, 1.5, 13.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall15"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("3")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall15"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall16" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 7.0, 1.5, 15.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall16"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall16"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall17" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.0, 1.5, 15.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall17"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall17"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall18" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.0, 1.5, 17.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall18"]
+mesh = SubResource("box_4_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall18"]
+shape = SubResource("shape_box_4_0_3_4_2_0_2_0")
+
+[node name="Wall19" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 12.0, 1.5, 17.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall19"]
+mesh = SubResource("box_4_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall19"]
+shape = SubResource("shape_box_4_0_3_4_2_0_2_0")
+
+[node name="Wall20" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 5.0, 1.5, 19.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall20"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall20"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall21" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.0, 1.5, 19.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall21"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall21"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall22" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 5.0, 1.5, 21.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall22"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall22"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall23" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.0, 1.5, 21.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall23"]
+mesh = SubResource("box_2_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall23"]
+shape = SubResource("shape_box_2_0_3_4_2_0_2_0")
+
+[node name="Wall24" type="StaticBody3D" parent="Navigation/Level"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 1.5, 23.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Level/Wall24"]
+mesh = SubResource("box_10_0_3_4_2_0_2_0")
+material_override = ExtResource("5")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Wall24"]
+shape = SubResource("shape_box_10_0_3_4_2_0_2_0")
+
+[node name="Bars" type="Node3D" parent="Navigation/Level"]
+
+[node name="Rod" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 5.9)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod2" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 5.7)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod3" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 5.5)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod4" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 5.3)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod5" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 5.1)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod6" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 4.9)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod7" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 4.7)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod8" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 4.5)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod9" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 4.3)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod10" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 4.1)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 0.08, 5.0)
+mesh = SubResource("box_2_0_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 2.48, 5.0)
+mesh = SubResource("box_2_0_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Block" type="StaticBody3D" parent="Navigation/Level/Bars"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 5.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Bars/Block"]
+shape = SubResource("bars_2_0_2_6")
+
+[node name="Bars2" type="Node3D" parent="Navigation/Level"]
+
+[node name="Rod" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 5.9)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod2" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 5.7)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod3" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 5.5)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod4" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 5.3)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod5" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 5.1)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod6" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 4.9)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod7" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 4.7)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod8" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 4.5)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod9" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 4.3)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod10" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 4.1)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 0.08, 5.0)
+mesh = SubResource("box_2_0_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 2.48, 5.0)
+mesh = SubResource("box_2_0_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Block" type="StaticBody3D" parent="Navigation/Level/Bars2"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 5.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Bars2/Block"]
+shape = SubResource("bars_2_0_2_6")
+
+[node name="Gate" type="Node3D" parent="Navigation/Level"]
+
+[node name="Rod" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 9.875)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod2" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 9.625)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 0.08, 9.75)
+mesh = SubResource("box_0_5_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 2.48, 9.75)
+mesh = SubResource("box_0_5_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Block" type="StaticBody3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 9.75)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Gate/Block"]
+shape = SubResource("bars_0_5_2_6")
+
+[node name="Rod3" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 8.375)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod4" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 8.125)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail3" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 0.08, 8.25)
+mesh = SubResource("box_0_5_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail4" type="MeshInstance3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 2.48, 8.25)
+mesh = SubResource("box_0_5_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Block2" type="StaticBody3D" parent="Navigation/Level/Gate"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 5.0, 1.3, 8.25)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Gate/Block2"]
+shape = SubResource("bars_0_5_2_6")
+
+[node name="Leaf" type="Node3D" parent="Navigation/Level/Gate"]
+
+[node name="Rod" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.90152, 1.2, 8.48264)
+mesh = SubResource("box_0_035_2_3_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod2" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.70456, 1.2, 8.44791)
+mesh = SubResource("box_0_035_2_3_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod3" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.5076, 1.2, 8.41318)
+mesh = SubResource("box_0_035_2_3_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod4" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.31063, 1.2, 8.37845)
+mesh = SubResource("box_0_035_2_3_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod5" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.11367, 1.2, 8.34372)
+mesh = SubResource("box_0_035_2_3_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.5076, 0.12, 8.41318)
+mesh = SubResource("box_1_0_0_05_0_05_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Navigation/Level/Gate/Leaf"]
+transform = Transform3D(-0.98481, 0.0, 0.17365, 0.0, 1.0, 0.0, -0.17365, 0.0, -0.98481, 4.5076, 2.3, 8.41318)
+mesh = SubResource("box_1_0_0_05_0_05_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Bars3" type="Node3D" parent="Navigation/Level"]
+
+[node name="Rod" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 9.9)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod2" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 9.7)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod3" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 9.5)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod4" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 9.3)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod5" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 9.1)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod6" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 8.9)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod7" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 8.7)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod8" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 8.5)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod9" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 8.3)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rod10" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 8.1)
+mesh = SubResource("box_0_035_2_6_0_035_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 0.08, 9.0)
+mesh = SubResource("box_2_0_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 2.48, 9.0)
+mesh = SubResource("box_2_0_0_06_0_06_0")
+material_override = SubResource("mat_iron_rusty_l_None_None_None")
+cast_shadow = 0
+
+[node name="Block" type="StaticBody3D" parent="Navigation/Level/Bars3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 13.0, 1.3, 9.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Level/Bars3/Block"]
+shape = SubResource("bars_2_0_2_6")
+
+[node name="Crack" parent="Navigation/Level" instance=ExtResource("8")]
+transform = Transform3D(0.86603, 0.0, 0.5, 0.0, 1.0, 0.0, -0.5, 0.0, 0.86603, 8.5, 0.0, 15.0)
+
+[node name="Crack2" parent="Navigation/Level" instance=ExtResource("8")]
+transform = Transform3D(-0.17365, 0.0, 0.98481, 0.0, 1.0, 0.0, -0.98481, 0.0, -0.17365, 10.0, 0.0, 6.0)
+
+[node name="Cobweb" parent="Navigation/Level" instance=ExtResource("9")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0, 8.3, 2.99, 12.3)
+
+[node name="Cobweb2" parent="Navigation/Level" instance=ExtResource("9")]
+transform = Transform3D(0.70711, 0.0, -0.70711, 0.0, -1.0, 0.0, -0.70711, 0.0, -0.70711, 6.4, 2.99, 2.4)
+
+[node name="Torches" type="Node3D" parent="Navigation"]
+
+[node name="Torch" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 6.06, 1.8, 3.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch"]
+transform = Transform3D(0.0, 0.37461, 0.92718, 0.0, 0.92718, -0.37461, -1.0, 0.0, 0.0, 6.2, 1.97, 3.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.29, 2.22, 3.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.29, 2.48, 3.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_100")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.55, 2.45, 3.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 100
+
+[node name="Torch2" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch2"]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 11.94, 1.8, 3.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch2"]
+transform = Transform3D(0.0, -0.37461, -0.92718, 0.0, 0.92718, -0.37461, 1.0, 0.0, 0.0, 11.8, 1.97, 3.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.71, 2.22, 3.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.71, 2.48, 3.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_101")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.45, 2.45, 3.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 101
+
+[node name="Torch3" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch3"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 6.06, 1.8, 11.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch3"]
+transform = Transform3D(0.0, 0.37461, 0.92718, 0.0, 0.92718, -0.37461, -1.0, 0.0, 0.0, 6.2, 1.97, 11.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.29, 2.22, 11.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.29, 2.48, 11.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_102")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.55, 2.45, 11.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 102
+
+[node name="Torch4" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch4"]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 11.94, 1.8, 7.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch4"]
+transform = Transform3D(0.0, -0.37461, -0.92718, 0.0, 0.92718, -0.37461, 1.0, 0.0, 0.0, 11.8, 1.97, 7.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.71, 2.22, 7.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.71, 2.48, 7.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_103")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.45, 2.45, 7.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 103
+
+[node name="Torch5" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch5"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 8.06, 1.8, 15.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch5"]
+transform = Transform3D(0.0, 0.37461, 0.92718, 0.0, 0.92718, -0.37461, -1.0, 0.0, 0.0, 8.2, 1.97, 15.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch5"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.29, 2.22, 15.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch5"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.29, 2.48, 15.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_104")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch5"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.55, 2.45, 15.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 104
+
+[node name="Torch6" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch6"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 6.06, 1.8, 21.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch6"]
+transform = Transform3D(0.0, 0.37461, 0.92718, 0.0, 0.92718, -0.37461, -1.0, 0.0, 0.0, 6.2, 1.97, 21.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch6"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.29, 2.22, 21.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch6"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.29, 2.48, 21.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_105")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch6"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.55, 2.45, 21.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 105
+
+[node name="Torch7" type="Node3D" parent="Navigation/Torches"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Navigation/Torches/Torch7"]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 11.94, 1.8, 21.0)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Navigation/Torches/Torch7"]
+transform = Transform3D(0.0, -0.37461, -0.92718, 0.0, 0.92718, -0.37461, 1.0, 0.0, 0.0, 11.8, 1.97, 21.0)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Navigation/Torches/Torch7"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.71, 2.22, 21.0)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Navigation/Torches/Torch7"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.71, 2.48, 21.0)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_106")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Navigation/Torches/Torch7"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 11.45, 2.45, 21.0)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("12")
+mode = 1
+flicker_seed = 106
+
+[node name="Props" type="Node3D" parent="Navigation"]
+
+[node name="Player" parent="." instance=ExtResource("13")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 0.05, 21.0)
+controls_text = ""
+
+[node name="Monsters" type="Node3D" parent="."]
+
+[node name="SkeletonWarrior" parent="Monsters" instance=ExtResource("14")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 0.05, 5.0)
+detect_range = 9.0
+lose_range = 16.0
+wander_radius = 1.5
+
+[node name="GiantRat" parent="Monsters" instance=ExtResource("15")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.0, 0.05, 15.0)
+detect_range = 9.0
+lose_range = 16.0
+wander_radius = 0.8
+skin = "plague"
+
+[node name="Goblin" parent="Monsters" instance=ExtResource("16")]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 3.2, 0.05, 9.0)
+detect_range = 8.0
+lose_range = 16.0
+wander_radius = 0.4

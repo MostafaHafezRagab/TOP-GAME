@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://textures/03_Castle/castle_roof_slate.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/03_Castle/castle_roof_slate_n.png" id="2"]
+
+[resource]
+resource_name = "castle_roof_slate"
+albedo_texture = ExtResource("1")
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("2")
+texture_filter = 2

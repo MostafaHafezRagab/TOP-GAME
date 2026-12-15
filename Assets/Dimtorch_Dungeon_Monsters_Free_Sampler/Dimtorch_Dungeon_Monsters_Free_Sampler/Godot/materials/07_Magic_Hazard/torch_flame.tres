@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/anim_strip_blend.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://textures/07_Magic_Hazard/torch_flame_strip.png" id="2"]
+
+[resource]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/strip_texture = ExtResource("2")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
