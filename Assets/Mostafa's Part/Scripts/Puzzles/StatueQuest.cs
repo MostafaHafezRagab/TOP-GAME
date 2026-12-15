@@ -36,7 +36,10 @@ public sealed class StatueQuest : MonoBehaviour
     PuzzleProgress progress;
     PlayerMovement player;
     RectTransform sight;
-    int answered, collected, placed;
+    int answered, placed;
+    int carrying = -1;
+    SicklePickup pickup;
+    ActTerrain terrain;
     bool solved, opened;
     BoxCollider door;
     int lastUse = -1;
@@ -46,6 +49,7 @@ public sealed class StatueQuest : MonoBehaviour
         manager = GetComponent<PuzzleManager>();
         progress = GetComponent<PuzzleProgress>();
         player = FindFirstObjectByType<PlayerMovement>();
+        pickup = player.GetComponent<SicklePickup>();
         door = entrance.GetComponent<BoxCollider>();
         manager.onPuzzleSolved.AddListener(() => solved = true);
         manager.onAttemptFailed.AddListener(() => answered = 0);
@@ -64,12 +68,14 @@ public sealed class StatueQuest : MonoBehaviour
             ConfigurePanel(i);
             PrepareRelic(i);
         }
+        terrain = GetComponent<ActTerrain>();
+        player.DropRelic = Drop;
         player.TryPlaceRelic = TryPlace;
     }
 
     void OnDestroy()
     {
-        if (player) player.TryPlaceRelic = null;
+        if (player) { player.TryPlaceRelic = null; player.DropRelic = null; }
     }
 
     static void Bind(GameObject target, UnityAction action)
@@ -191,16 +197,51 @@ public sealed class StatueQuest : MonoBehaviour
 
     void Collect(int i)
     {
-        if (!solved || held[i]) return;
+        if (!solved || carrying >= 0 || held[i]) return;
         held[i] = true;
-        collected++;
-        relics[i].SetActive(false);
+        carrying = i;
+        player.CarryingRelic = true;
+        if (pickup) pickup.SetCarrying(true, relics[i].transform.position);
+        var relic = relics[i].transform;
+        relic.GetComponent<BoxCollider>().enabled = false;
+        relic.SetParent(player.playerCamera,false);
+        relic.localPosition = new Vector3(.29f,-.16f,.72f);
+        relic.localRotation = Quaternion.Euler(0,160,0);
+        relic.localScale = Vector3.one * .43f;
+    }
+
+    void Drop()
+    {
+        if (carrying < 0) return;
+        var origin = player.transform.position + Vector3.up * .85f;
+        var forward = player.transform.forward;
+        for (float distance = 1.6f; distance >= .8f; distance -= .25f)
+        {
+            if (Physics.Raycast(origin,forward,distance,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)) continue;
+            if (!Physics.Raycast(origin + forward*distance,Vector3.down,out var hit,2.5f,
+                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)) continue;
+            if (hit.normal.y < .68f || hit.collider.CompareTag("Quicksand") ||
+                hit.collider.GetComponentInParent<Interactable>() || hit.collider == door ||
+                (terrain && terrain.InLava(hit.point))) continue;
+            var position = hit.point + Vector3.up*.42f;
+            if (Physics.CheckSphere(position,.29f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)) continue;
+            var relic = relics[carrying].transform;
+            relic.SetParent(null,false);
+            relic.localScale = Vector3.one;
+            relic.SetPositionAndRotation(position,Quaternion.identity);
+            relic.GetComponent<BoxCollider>().enabled = true;
+            held[carrying] = false;
+            carrying = -1;
+            player.CarryingRelic = false;
+            if (pickup) pickup.SetCarrying(false);
+            return;
+        }
     }
 
     // Only the pyramid accepts a longer ray. Never place through intervening geometry.
     bool TryPlace(Ray ray)
     {
-        if (opened || placed >= 3 || collected < 3 || lastUse == Time.frameCount) return false;
+        if (opened || placed >= 3 || carrying < 0 || lastUse == Time.frameCount) return false;
         var center = door.bounds.center;
         Vector3 nearest = door.ClosestPoint(ray.origin);
         if ((nearest - ray.origin).sqrMagnitude > placementRange * placementRange) return false;
@@ -212,15 +253,17 @@ public sealed class StatueQuest : MonoBehaviour
         if (!progress.AllSymbolsDiscovered()) return false;
         lastUse = Time.frameCount;
         var order = progress.GetDiscoveredSequence();
-        var relic = relics[placed];
-        var front = Vector3.ProjectOnPlane(player.transform.position-door.bounds.center,Vector3.up).normalized;
-        var across = Vector3.Cross(Vector3.up,front);
-        Vector3 surface = door.ClosestPoint(center + front*5f);
-        relic.transform.position = surface + front*.48f + across*((placed-1)*.94f);
-        relic.transform.SetParent(door.transform,true);
-        relic.GetComponent<BoxCollider>().enabled = false;
-        relic.SetActive(true);
-        sequence.SelectSequenceSymbol(order[placed++]);
+        // The flat landing is at y=2.56, just in front of the tilted gate.
+        var relic = relics[carrying].transform;
+        relic.SetParent(null,false);
+        relic.localScale = Vector3.one;
+        relic.SetPositionAndRotation(new Vector3(20.48f + (1-carrying)*.88f,2.96f,5.62f), Quaternion.identity);
+        carrying = -1;
+        player.CarryingRelic = false;
+        if (pickup) pickup.SetCarrying(false);
+        // Each guardian has a fixed slot. Validate the completed row in slot order.
+        if (++placed == relics.Length)
+            foreach (string symbol in order) sequence.SelectSequenceSymbol(symbol);
         return true;
     }
 

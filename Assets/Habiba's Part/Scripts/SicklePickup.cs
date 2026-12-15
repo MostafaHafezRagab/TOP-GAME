@@ -78,9 +78,21 @@ public sealed class SicklePickup : MonoBehaviour
         swing = 0;
     }
 
-    public bool Held => held;
-    public bool CanTake => item && !held && Nearby;
-    private bool Ready => (!(movement is PlayerMovement pm) || (pm.canMove && !pm.PanelOpen && !pm.UsedInput)) && Time.timeScale > 0 && movement && movement.isActiveAndEnabled;
+    private bool carrying;
+    public bool Held => held && !carrying;
+    public bool Carrying => carrying;
+
+    public void SetCarrying(bool value, Vector3 pickupPosition = default)
+    {
+        carrying = value;
+        swing = 0;
+        if (!value || !held || !item) return;
+        item.SetParent(null,true);
+        item.SetPositionAndRotation(pickupPosition, transform.rotation * Quaternion.Euler(0,90,0));
+        held = false;
+    }
+    public bool CanTake => !carrying && item && !held && Nearby;
+    private bool Ready => !carrying && (!(movement is PlayerMovement pm) || (pm.canMove && !pm.PanelOpen && !pm.UsedInput)) && Time.timeScale > 0 && movement && movement.isActiveAndEnabled;
     private bool Nearby => (item.position - transform.position).sqrMagnitude <= pickupRange * pickupRange;
 
     private void Update()

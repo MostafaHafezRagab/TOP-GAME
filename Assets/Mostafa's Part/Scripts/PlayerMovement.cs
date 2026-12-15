@@ -522,6 +522,14 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        if (CarryingRelic && (Pad.Pickup || Input.GetKeyDown(KeyCode.G)))
+        {
+            var ray = new Ray(cam.transform.position, cam.transform.forward);
+            if (TryPlaceRelic?.Invoke(ray) != true) DropRelic?.Invoke();
+            UsedInput = true;
+            return;
+        }
+
         // key, uses the middle of the screen
         if (Input.GetKeyDown(interactKey) || Pad.Use)
         {
@@ -549,6 +557,8 @@ public class PlayerMovement : MonoBehaviour
 
     // shoots a ray from the eyes through the clicked / tapped point,
     // anything with an IInteractable script on it (or on its parent) gets Interact()
+    public System.Action DropRelic { get; set; }
+    public bool CarryingRelic { get; set; }
     public System.Func<Ray, bool> TryPlaceRelic { get; set; }
 
     void TryInteract(Vector2 screenPoint)

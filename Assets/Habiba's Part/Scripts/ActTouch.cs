@@ -18,7 +18,7 @@ public sealed class ActTouch : MonoBehaviour
     const int Free = -999, Mouse = -2;
     int stick = Free, view = Free;
     Vector2 origin, viewStart;
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
     Vector2 lastMouse;
 #endif
     float viewTime;
@@ -36,6 +36,14 @@ public sealed class ActTouch : MonoBehaviour
         player = GetComponent<PlayerMovement>();
         pickup = GetComponent<SicklePickup>();
         sand = GetComponent<PlayerQuicksand>();
+#if UNITY_EDITOR || UNITY_STANDALONE
+        Preview = player.useTouch && !Application.isMobilePlatform;
+        if (Preview)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+#endif
         Layout();
     }
 
@@ -63,7 +71,7 @@ public sealed class ActTouch : MonoBehaviour
 
     void Update()
     {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
         if (Input.GetKeyDown(KeyCode.M) && Active)
         {
             Preview = !Preview;
@@ -84,7 +92,7 @@ public sealed class ActTouch : MonoBehaviour
             var t = Input.GetTouch(i);
             Sample(t.fingerId,t.position,t.deltaPosition,t.phase);
         }
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
         if (Preview && Input.touchCount == 0)
         {
             Vector2 p = Input.mousePosition;

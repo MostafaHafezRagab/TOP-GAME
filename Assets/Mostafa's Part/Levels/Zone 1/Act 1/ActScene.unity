@@ -872,6 +872,7 @@ GameObject:
   - component: {fileID: 255950850}
   - component: {fileID: 255950852}
   - component: {fileID: 255950853}
+  - component: {fileID: 255950854}
   m_Layer: 0
   m_Name: Puzzle_01_ThreeStatues
   m_TagString: Untagged
@@ -3504,7 +3505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PyramidEntranceController
   barrier: {fileID: 1215510641}
-  openHeight: 6
+  slideDistance: 4.2
   openDuration: 3
 --- !u!65 &1215510643
 BoxCollider:
@@ -7131,9 +7132,9 @@ MonoBehaviour:
   - {fileID: 1899406676}
   - {fileID: 1401073573}
   models:
-  - {fileID: 3973477737534267403, guid: 9bd727fb261a24e4caa4c25835d0f23a, type: 3}
-  - {fileID: 8454003475461703570, guid: b094e289de7d9c041a3283e16c3a8aa3, type: 3}
-  - {fileID: 398401874437733102, guid: 266e882f5e6163f4489fec3347deb340, type: 3}
+  - {fileID: 340515862056235348, guid: 7c0c4d055b8ac5341b4b3148808fee78, type: 3}
+  - {fileID: 2666197664751910993, guid: bef98e1c0aea98543b5786c73603214c, type: 3}
+  - {fileID: 3935106307420578192, guid: d16a48cea44d0624db0be97a5cd2ed92, type: 3}
   placementRange: 5.5
   entrance: {fileID: 1215510642}
   sequence: {fileID: 1181981496}
@@ -7801,6 +7802,52 @@ MonoBehaviour:
   loopClip: {fileID: 8300000, guid: d40f25f86ec049549a4254c66fb87f93, type: 3}
   introSource: {fileID: 2011080402}
   loopSource: {fileID: 2011080403}
+--- !u!114 &255950854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255950849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 529bc001175147079393bb9aeebe951f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ActTerrain
+  lavaShader: {fileID: 4800000, guid: f12b4e71b5e749408d9f84703597011f, type: 3}
+  cliffEdges:
+  - {x: 3, y: -27.8, z: 3, w: 10.2}
+  - {x: 3, y: -27.8, z: 38, w: -27.8}
+  - {x: 3, y: 10.2, z: 19.2, w: 10.2}
+  - {x: 19.2, y: -27.8, z: 19.2, w: 10.2}
+  - {x: 21.76, y: -27.8, z: 21.76, w: 10.2}
+  - {x: 21.76, y: 10.2, z: 38, w: 10.2}
+  - {x: 38, y: -27.8, z: 38, w: 10.2}
+  - {x: 73.852, y: -16.865, z: 69.823, w: 7.302}
+  - {x: 84.372, y: -28.95, z: 73.852, w: -16.865}
+  - {x: 69.823, y: 7.302, z: 69.823, w: 11.331}
+  - {x: 69.823, y: 11.331, z: 65.794, w: 11.331}
+  - {x: 65.794, y: 11.331, z: 61.765, w: 23.418}
+  - {x: 61.765, y: 23.418, z: 62.31, w: 34.0}
+  - {x: -9.294, y: 56.32, z: 10.21, w: 60.24}
+  - {x: -9.294, y: 56.32, z: -10.253, w: 55.823}
+  - {x: -0.711, y: 48.354, z: -10.253, w: 55.823}
+  - {x: 62.31, y: 45.76, z: 62.31, w: 34.0}
+  - {x: 23.11, y: 61.44, z: 81.91, w: 73.2}
+  - {x: 10.21, y: 60.24, z: 23.11, w: 61.44}
+  - {x: 46.63, y: 49.68, z: 33.73, w: 48.48}
+  - {x: 33.73, y: 48.48, z: 14.13, w: 42.462}
+  - {x: 10.23, y: 38.22, z: 14.13, w: 42.462}
+  - {x: 46.63, y: 49.68, z: 58.39, w: 49.68}
+  - {x: 58.39, y: 49.68, z: 62.31, w: 45.76}
+  - {x: 67.21, y: -68.68, z: 84.36, w: -32.91}
+  - {x: 59.37, y: -74.56, z: 67.21, w: -68.68}
+  - {x: 5.96, y: -81.91, z: 59.37, w: -74.56}
+  - {x: -10.5, y: -74.67, z: 0.351, w: -81.91}
+  - {x: -64.8, y: -74.67, z: -10.5, w: -74.67}
+  - {x: -64.8, y: -81.91, z: -64.8, w: -74.67}
+  - {x: 10.23, y: 38.22, z: 0.876, w: 43.619}
+  - {x: -0.711, y: 48.354, z: 0.876, w: 43.619}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

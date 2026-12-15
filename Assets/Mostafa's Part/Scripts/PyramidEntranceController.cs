@@ -8,7 +8,8 @@ public class PyramidEntranceController : MonoBehaviour
     [SerializeField] private Transform barrier;
 
     [Header("Opening Settings")]
-    [SerializeField] private float openHeight = 4f;
+    [UnityEngine.Serialization.FormerlySerializedAs("openHeight")]
+    [SerializeField] private float slideDistance = 4f;
     [SerializeField] private float openDuration = 3f;
 
     private bool isOpen;
@@ -37,8 +38,8 @@ public class PyramidEntranceController : MonoBehaviour
     private IEnumerator OpenBarrier()
     {
         Vector3 startPosition = closedPosition;
-        Vector3 slideDirection = Vector3.up; // FBX axes can be rotated relative to the level.
-        Vector3 targetPosition = closedPosition + slideDirection * openHeight;
+        Vector3 slideDirection = Vector3.left; // The approach faces world -Z, so screen right is -X.
+        Vector3 targetPosition = closedPosition + slideDirection * slideDistance;
 
         float elapsedTime = 0f;
 

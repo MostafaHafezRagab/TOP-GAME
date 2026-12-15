@@ -114,7 +114,7 @@ internal sealed class TouchHud
             basePad.color = player.IsSprinting ? Pressed : Ink;
         }
         bool held = pickup && pickup.Held;
-        captions[2].text = held ? "Drop" : "Take";
+        captions[2].text = (pickup && pickup.Carrying) || held ? "Drop" : "Take";
         captions[4].text = player.IsCrouching ? "Stand" : "Crouch";
         for (int i=0;i<buttons.Length;i++)
         {
@@ -122,7 +122,7 @@ internal sealed class TouchHud
             rim.gameObject.SetActive(!escape);
             if (escape) continue;
             Place(rim,centers[i],2*radii[i]*u);
-            bool ready = i==0 ? held : i!=2 || held || (pickup && pickup.CanTake);
+            bool ready = i==0 ? held : i!=2 || (pickup && pickup.Carrying) || held || (pickup && pickup.CanTake);
             buttons[i].color = fingers[i]!=free ? Pressed : Ink;
             captions[i].color = ready ? Color.white : new Color(1,1,1,.52f);
             captions[i].fontSize = Mathf.RoundToInt((i==0 ? .32f : i==4 ? .215f : .26f)*u);

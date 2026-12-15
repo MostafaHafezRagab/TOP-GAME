@@ -68,6 +68,15 @@ public sealed class QuicksandGameOver : MonoBehaviour
             text.text = mummy ? "A mummy defeated you." : "A skeleton warrior defeated you.";
     }
 
+    public void FellInLava()
+    {
+        if (showing) return;
+        Show();
+        var message = screen.transform.Find("Panel/Message Text");
+        if (message && message.TryGetComponent<Text>(out var text))
+            text.text = "You fell into the lava.";
+    }
+
     private void Show()
     {
         if (showing) return;
