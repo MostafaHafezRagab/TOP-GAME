@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// One component per skeleton already placed in the level.
+// One component per guard already placed in the level.
 public sealed class PyramidGuards : MonoBehaviour
 {
     [SerializeField] private Transform player;
@@ -11,6 +11,9 @@ public sealed class PyramidGuards : MonoBehaviour
     [SerializeField] private Material baseMaterial;
     [SerializeField] private Texture boneTexture;
 
+    [SerializeField] private bool mummy;
+    private AnimationClip alternateAttack, activeAttack;
+    private bool useAlternate;
     private AnimationClip idle, run, walk, attack, death, hitReaction, current;
     private float elapsed, attackTimer, cooldown, flash;
     private int health = 3;
@@ -35,10 +38,15 @@ public sealed class PyramidGuards : MonoBehaviour
     private void Start()
     {
         BindPlayer();
-        foreach (var clip in Resources.LoadAll<AnimationClip>("PyramidGuard"))
+        foreach (var clip in Resources.LoadAll<AnimationClip>(mummy ? "MummyGuard" : "PyramidGuard"))
         {
             string key = clip.name.ToLowerInvariant();
             if (key.StartsWith("__preview")) continue;
+            if (mummy)
+            {
+                if (key.EndsWith("mummy_attack2")) { alternateAttack = clip; continue; }
+                if (key.EndsWith("1")) key = key.Substring(0, key.Length - 1);
+            }
             if (key.EndsWith("idle")) idle = clip;
             if (key.EndsWith("run")) run = clip;
             if (key.EndsWith("walk")) walk = clip;
@@ -111,7 +119,7 @@ public sealed class PyramidGuards : MonoBehaviour
         if (movement is PlayerMovement pm && pm.PanelOpen) return;
         if (health <= 0 || Time.timeScale == 0 || !gameOver) return;
         if (movement) movement.enabled = false;
-        gameOver.DefeatedByGuard();
+        gameOver.DefeatedByGuard(mummy);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -145,7 +153,7 @@ public sealed class PyramidGuards : MonoBehaviour
         if (flash > 0) { Pose(hitReaction ? hitReaction : idle, false); return; }
         if (attackTimer > 0)
         {
-            Pose(attack, false);
+            Pose(activeAttack, false);
             attackTimer -= Time.deltaTime;
             if (attackTimer <= 0)
             {
@@ -156,7 +164,13 @@ public sealed class PyramidGuards : MonoBehaviour
         }
         if (distance <= attackRange)
         {
-            if (cooldown <= 0) { attackTimer = attackDelay; Pose(attack, false); }
+            if (cooldown <= 0)
+            {
+                activeAttack = useAlternate && alternateAttack ? alternateAttack : attack;
+                useAlternate = !useAlternate;
+                attackTimer = attackDelay;
+                Pose(activeAttack, false);
+            }
             else Pose(idle);
             return;
         }

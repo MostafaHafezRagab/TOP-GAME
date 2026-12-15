@@ -58,14 +58,14 @@ public sealed class QuicksandGameOver : MonoBehaviour
         }
     }
 
-    public void DefeatedByGuard()
+    public void DefeatedByGuard(bool mummy = false)
     {
         if (showing) return;
         Show();
         if (!screen) return;
         var message = screen.transform.Find("Panel/Message Text");
         if (message && message.TryGetComponent<Text>(out var text))
-            text.text = "A skeleton warrior defeated you.";
+            text.text = mummy ? "A mummy defeated you." : "A skeleton warrior defeated you.";
     }
 
     private void Show()
