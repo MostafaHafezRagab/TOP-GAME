@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/monster_brain.gd" id="1"]
+[ext_resource type="PackedScene" path="res://monsters/goblin/goblin_green.glb" id="2"]
+[ext_resource type="Texture2D" path="res://monsters/goblin/goblin_green.png" id="3"]
+[ext_resource type="Texture2D" path="res://monsters/goblin/goblin_cave.png" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.299
+height = 1.118
+
+[node name="Goblin" type="CharacterBody3D" node_paths=PackedStringArray("animation_player", "model")]
+collision_layer = 4
+collision_mask = 7
+floor_snap_length = 0.3
+script = ExtResource("1")
+monster_name = "Goblin"
+eye_height = 0.98
+walk_speed = 0.53
+run_speed = 1.84
+turn_speed = 300.0
+gravity = 9.8
+walk_animation_speed = 0.53
+run_animation_speed = 1.84
+attack_range = 1.1
+attack_hit_time = 0.42
+attack_needs_sight = false
+attack2_range = 0.0
+attack2_hit_time = 0.3
+attack2_needs_sight = false
+attack2_close = false
+attack_cooldown = 0.8
+damage = 9.0
+max_health = 50.0
+flinch_min_damage = 0.0
+block_chance = 0.0
+extra_cull_margin = 1.0
+attack_projectile = 0
+attack2_projectile = 0
+projectile_speed = 16.0
+animation_player = NodePath("Model/AnimationPlayer")
+anim_idle = &"Idle"
+anim_walk = &"Walk"
+anim_run = &"Run"
+anim_attack2 = &"Attack2"
+anim_alert = &"Taunt"
+anim_wake = &""
+anim_dormant = &""
+anim_ready = &""
+anim_block = &""
+start_dormant = false
+dark_while_dormant = false
+idle_variations = PackedStringArray("Taunt")
+loop_animations = PackedStringArray("Idle", "Walk", "Run")
+skin_textures = {
+"green": ExtResource("3"),
+"cave": ExtResource("4")
+}
+skin = "green"
+model = NodePath("Model")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.559, 0.149)
+shape = SubResource("body")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.6
+path_height_offset = 0.0
+radius = 0.299
+height = 1.118
+avoidance_enabled = true
+neighbor_distance = 4.0
+max_neighbors = 8

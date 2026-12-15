@@ -1,0 +1,21 @@
+DIMTORCH DUNGEON MONSTERS - FREE SAMPLER - LICENSE
+Copyright (c) 2026 dimtorch (https://dimtorch.itch.io)
+
+You MAY:
+- use these monsters (models, rigs, animations and textures) in unlimited personal and commercial projects:
+  games, prototypes, game jams, mods, videos, renders
+- edit, recolor, re-rig, re-animate, cut and combine them with other assets
+- ship them inside your compiled or packaged game, released on any platform
+- use and change the included Godot scenes, scripts and shaders in your own games and projects, commercial ones
+  too
+
+You MAY NOT:
+- resell or redistribute the monsters, animations or textures themselves (as they are or modified) as an asset
+  pack, a model, character or texture collection, a template, or inside any other asset product
+- claim the original artwork as your own work
+
+The models, animations, textures, catalog and the Godot project files are all covered by this license. No credit
+is needed; if you want to give credit: "Monsters by dimtorch".
+The Godot demo levels use the free Dimtorch Dungeon Textures sampler
+(https://dimtorch.itch.io/dimtorch-dungeon-textures-free-sampler), under the same terms.
+The pack is provided "as is", without warranty of any kind.

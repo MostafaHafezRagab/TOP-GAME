@@ -1,0 +1,690 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://demo/showcase.gd" id="1"]
+[ext_resource type="Script" path="res://demo/free_camera.gd" id="2"]
+[ext_resource type="PackedScene" path="res://monsters/skeleton_warrior/skeleton_warrior.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://monsters/giant_rat/giant_rat.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://monsters/goblin/goblin.tscn" id="5"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/02_Floors_Ceilings/floor_cobble_small.tres" id="6"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/01_Dungeon_Walls/dungeon_wall_rubble.tres" id="7"]
+[ext_resource type="StandardMaterial3D" path="res://materials_triplanar/04_Catacomb_Crypt/crypt_wall_brick.tres" id="8"]
+[ext_resource type="Texture2D" path="res://textures/01_Dungeon_Walls/dungeon_wall_blocks.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/01_Dungeon_Walls/dungeon_wall_blocks_n.png" id="10"]
+[ext_resource type="Shader" path="res://shaders/anim_strip_blend.gdshader" id="11"]
+[ext_resource type="Texture2D" path="res://textures/07_Magic_Hazard/torch_flame_strip.png" id="12"]
+[ext_resource type="Script" path="res://demo/flicker_light.gd" id="13"]
+[ext_resource type="PackedScene" path="res://decals/quad/decal_cobweb_corner.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://decals/quad/decal_crack_small.tscn" id="15"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.02, 0.017, 0.015, 1.0)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.62, 0.55, 1.0)
+ambient_light_energy = 0.4
+reflected_light_source = 1
+tonemap_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.02, 0.017, 0.015, 1.0)
+fog_density = 1.0
+fog_depth_begin = 6.0
+fog_depth_end = 18.0
+fog_depth_curve = 1.0
+
+[sub_resource type="BoxMesh" id="box_9_45439_0_2_7_1412_2_0"]
+size = Vector3(9.45439, 0.2, 7.1412)
+subdivide_width = 4
+subdivide_height = 0
+subdivide_depth = 3
+
+[sub_resource type="BoxShape3D" id="shape_box_9_45439_0_2_7_1412_2_0"]
+size = Vector3(9.45439, 0.2, 7.1412)
+
+[sub_resource type="BoxMesh" id="box_10_25439_5_0_0_4_2_0"]
+size = Vector3(10.25439, 5.0, 0.4)
+subdivide_width = 4
+subdivide_height = 1
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_10_25439_5_0_0_4_2_0"]
+size = Vector3(10.25439, 5.0, 0.4)
+
+[sub_resource type="BoxMesh" id="box_0_4_5_0_7_1412_2_0"]
+size = Vector3(0.4, 5.0, 7.1412)
+subdivide_width = 0
+subdivide_height = 1
+subdivide_depth = 3
+
+[sub_resource type="BoxShape3D" id="shape_box_0_4_5_0_7_1412_2_0"]
+size = Vector3(0.4, 5.0, 7.1412)
+
+[sub_resource type="StandardMaterial3D" id="mat_dungeon_wall_blocks_l_None_None_None"]
+resource_name = "dungeon_wall_blocks"
+albedo_texture = ExtResource("9")
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("10")
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = false
+texture_filter = 2
+
+[sub_resource type="BoxMesh" id="box_0_7_4_6_0_7_1_0"]
+size = Vector3(0.7, 4.6, 0.7)
+subdivide_width = 0
+subdivide_height = 4
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_0_7_4_6_0_7_1_0"]
+size = Vector3(0.7, 4.6, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="plain_iron_dark"]
+resource_name = "iron_dark"
+albedo_color = Color(0.1, 0.09, 0.085, 1.0)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="plain_wood_dark"]
+resource_name = "wood_dark"
+albedo_color = Color(0.2, 0.13, 0.08, 1.0)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="plain_torch_head"]
+resource_name = "torch_head"
+albedo_color = Color(0.25, 0.12, 0.05, 1.0)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1.0, 0.56, 0.24, 1.0)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="BoxMesh" id="box_0_1_0_16_0_12_0"]
+size = Vector3(0.1, 0.16, 0.12)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="CylinderMesh" id="torch_stick"]
+top_radius = 0.05
+bottom_radius = 0.035
+height = 0.5
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="torch_cap"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.1
+radial_segments = 6
+rings = 0
+
+[sub_resource type="QuadMesh" id="torch_flame_quad"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="flame_10"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("11")
+shader_parameter/strip_texture = ExtResource("12")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 0.7
+
+[sub_resource type="ShaderMaterial" id="flame_11"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("11")
+shader_parameter/strip_texture = ExtResource("12")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 1.07
+
+[sub_resource type="ShaderMaterial" id="flame_40"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("11")
+shader_parameter/strip_texture = ExtResource("12")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 2.8
+
+[sub_resource type="ShaderMaterial" id="flame_41"]
+resource_name = "torch_flame"
+render_priority = 0
+shader = ExtResource("11")
+shader_parameter/strip_texture = ExtResource("12")
+shader_parameter/frames = 8
+shader_parameter/fps = 10.0
+shader_parameter/world_uv = false
+shader_parameter/tiling = false
+shader_parameter/emission_energy = 1.8
+shader_parameter/roughness = 0.55
+shader_parameter/billboard_y = true
+shader_parameter/time_offset = 0.17
+
+[sub_resource type="BoxMesh" id="box_1_0_0_3_1_3_0"]
+size = Vector3(1.0, 0.3, 1.3)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_1_0_0_3_1_3_0"]
+size = Vector3(1.0, 0.3, 1.3)
+
+[sub_resource type="BoxMesh" id="box_0_9_0_3_2_1_0"]
+size = Vector3(0.9, 0.3, 2.1)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_0_9_0_3_2_1_0"]
+size = Vector3(0.9, 0.3, 2.1)
+
+[sub_resource type="BoxMesh" id="box_1_1_0_3_1_1_0"]
+size = Vector3(1.1, 0.3, 1.1)
+subdivide_width = 0
+subdivide_height = 0
+subdivide_depth = 0
+
+[sub_resource type="BoxShape3D" id="shape_box_1_1_0_3_1_1_0"]
+size = Vector3(1.1, 0.3, 1.1)
+
+[node name="Showcase" type="Node3D"]
+script = ExtResource("1")
+title = "DIMTORCH DUNGEON MONSTERS - FREE SAMPLER"
+stage_radius = 4.0
+stage_half_angle = 39.18295
+scene_keys = PackedStringArray("res://demo/showcase.tscn", "res://demo/hunt.tscn")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 0.98293, 0.18397, 0.0, -0.18397, 0.98293, 0.0, 2.0, -0.26)
+current = true
+fov = 70.0
+near = 0.05
+far = 200.0
+script = ExtResource("2")
+bounds_min = Vector3(-4.42719, 0.15, -5.5)
+bounds_max = Vector3(4.42719, 4.4, 1.0412)
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.1, -2.2294)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Floor"]
+mesh = SubResource("box_9_45439_0_2_7_1412_2_0")
+material_override = ExtResource("6")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Floor"]
+shape = SubResource("shape_box_9_45439_0_2_7_1412_2_0")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.7, -2.2294)
+mesh = SubResource("box_9_45439_0_2_7_1412_2_0")
+material_override = ExtResource("7")
+cast_shadow = 0
+
+[node name="WallBack" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.3, -6.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallBack"]
+mesh = SubResource("box_10_25439_5_0_0_4_2_0")
+material_override = ExtResource("8")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallBack"]
+shape = SubResource("shape_box_10_25439_5_0_0_4_2_0")
+
+[node name="WallFront" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.3, 1.5412)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallFront"]
+mesh = SubResource("box_10_25439_5_0_0_4_2_0")
+material_override = ExtResource("8")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallFront"]
+shape = SubResource("shape_box_10_25439_5_0_0_4_2_0")
+
+[node name="WallWest" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.92719, 2.3, -2.2294)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallWest"]
+mesh = SubResource("box_0_4_5_0_7_1412_2_0")
+material_override = ExtResource("8")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallWest"]
+shape = SubResource("shape_box_0_4_5_0_7_1412_2_0")
+
+[node name="WallEast" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.92719, 2.3, -2.2294)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/WallEast"]
+mesh = SubResource("box_0_4_5_0_7_1412_2_0")
+material_override = ExtResource("8")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/WallEast"]
+shape = SubResource("shape_box_0_4_5_0_7_1412_2_0")
+
+[node name="Pillar" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.37719, 2.3, -4.0147)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Pillar"]
+mesh = SubResource("box_0_7_4_6_0_7_1_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Pillar"]
+shape = SubResource("shape_box_0_7_4_6_0_7_1_0")
+
+[node name="Torch" type="Node3D" parent="Room"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Room/Torch"]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, -4.66719, 1.9, -2.2294)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Room/Torch"]
+transform = Transform3D(0.0, 0.37461, 0.92718, 0.0, 0.92718, -0.37461, -1.0, 0.0, 0.0, -4.52719, 2.07, -2.2294)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Room/Torch"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.43719, 2.32, -2.2294)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Room/Torch"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.43719, 2.58, -2.2294)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_10")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Room/Torch"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.17719, 2.55, -2.2294)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.1
+light_specular = 0.0
+omni_range = 6.0
+omni_attenuation = 1.15
+script = ExtResource("13")
+mode = 1
+flicker_seed = 10
+
+[node name="Pillar2" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.37719, 2.3, -4.0147)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Pillar2"]
+mesh = SubResource("box_0_7_4_6_0_7_1_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Pillar2"]
+shape = SubResource("shape_box_0_7_4_6_0_7_1_0")
+
+[node name="Torch2" type="Node3D" parent="Room"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Room/Torch2"]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 4.66719, 1.9, -2.2294)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Room/Torch2"]
+transform = Transform3D(0.0, -0.37461, -0.92718, 0.0, 0.92718, -0.37461, 1.0, 0.0, 0.0, 4.52719, 2.07, -2.2294)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Room/Torch2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.43719, 2.32, -2.2294)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Room/Torch2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.43719, 2.58, -2.2294)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_11")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Room/Torch2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.17719, 2.55, -2.2294)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.1
+light_specular = 0.0
+omni_range = 6.0
+omni_attenuation = 1.15
+script = ExtResource("13")
+mode = 1
+flicker_seed = 11
+
+[node name="Pillar3" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.37719, 2.3, -0.4441)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Pillar3"]
+mesh = SubResource("box_0_7_4_6_0_7_1_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Pillar3"]
+shape = SubResource("shape_box_0_7_4_6_0_7_1_0")
+
+[node name="Pillar4" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.37719, 2.3, -0.4441)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/Pillar4"]
+mesh = SubResource("box_0_7_4_6_0_7_1_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Room/Pillar4"]
+shape = SubResource("shape_box_0_7_4_6_0_7_1_0")
+
+[node name="Torch3" type="Node3D" parent="Room"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Room/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.3636, 2.2, -5.74)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Room/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 0.92718, -0.37461, 0.0, 0.37461, 0.92718, -2.3636, 2.37, -5.6)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Room/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.3636, 2.62, -5.51)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Room/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.3636, 2.88, -5.51)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_40")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Room/Torch3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.3636, 2.85, -5.25)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.2
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("13")
+mode = 1
+flicker_seed = 40
+
+[node name="Torch4" type="Node3D" parent="Room"]
+
+[node name="Bracket" type="MeshInstance3D" parent="Room/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.3636, 2.2, -5.74)
+mesh = SubResource("box_0_1_0_16_0_12_0")
+material_override = SubResource("plain_iron_dark")
+cast_shadow = 0
+
+[node name="Stick" type="MeshInstance3D" parent="Room/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 0.92718, -0.37461, 0.0, 0.37461, 0.92718, 2.3636, 2.37, -5.6)
+mesh = SubResource("torch_stick")
+material_override = SubResource("plain_wood_dark")
+cast_shadow = 0
+
+[node name="Head" type="MeshInstance3D" parent="Room/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.3636, 2.62, -5.51)
+mesh = SubResource("torch_cap")
+material_override = SubResource("plain_torch_head")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="Room/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.3636, 2.88, -5.51)
+mesh = SubResource("torch_flame_quad")
+material_override = SubResource("flame_41")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="Room/Torch4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.3636, 2.85, -5.25)
+light_color = Color(1.0, 0.56, 0.24, 1.0)
+light_energy = 1.2
+light_specular = 0.0
+omni_range = 7.0
+omni_attenuation = 1.15
+script = ExtResource("13")
+mode = 1
+flicker_seed = 41
+
+[node name="FillLight" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.2, 0.5)
+light_color = Color(0.86, 0.72, 0.6, 1.0)
+light_energy = 0.45
+light_specular = 0.0
+omni_range = 7.2
+omni_attenuation = 0.8
+
+[node name="Cobweb" parent="Room" instance=ExtResource("14")]
+transform = Transform3D(0.98995, 0.0, -0.98995, 0.0, -1.4, 0.0, -0.98995, 0.0, -0.98995, -4.12719, 4.59, -5.2)
+
+[node name="Cobweb2" parent="Room" instance=ExtResource("14")]
+transform = Transform3D(0.98995, 0.0, 0.98995, 0.0, -1.4, 0.0, 0.98995, 0.0, -0.98995, 4.12719, 4.59, -5.2)
+
+[node name="Crack" parent="Room" instance=ExtResource("15")]
+transform = Transform3D(1.5, 0.0, 0.0, 0.0, 1.5, 0.0, 0.0, 0.0, 1.5, -2.0, 0.0, -1.0)
+
+[node name="Crack2" parent="Room" instance=ExtResource("15")]
+transform = Transform3D(1.19795, 0.0, 0.90272, 0.0, 1.5, 0.0, -0.90272, 0.0, 1.19795, 2.6, 0.0, -2.0)
+
+[node name="Crack3" parent="Room" instance=ExtResource("15")]
+transform = Transform3D(0.41346, 0.0, 1.44189, 0.0, 1.5, 0.0, -1.44189, 0.0, 0.41346, -1.6, 0.0, -2.4)
+
+[node name="Stands" type="Node3D" parent="."]
+
+[node name="SkeletonWarrior" type="Node3D" parent="Stands"]
+transform = Transform3D(0.88788, 0.0, 0.46007, 0.0, 1.0, 0.0, -0.46007, 0.0, 0.88788, -1.84027, 0.0, -3.55154)
+metadata/idle_size = Vector3(0.63174, 2.09395, 0.9464)
+
+[node name="Plinth" type="StaticBody3D" parent="Stands/SkeletonWarrior"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.15, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Stands/SkeletonWarrior/Plinth"]
+mesh = SubResource("box_1_0_0_3_1_3_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Stands/SkeletonWarrior/Plinth"]
+shape = SubResource("shape_box_1_0_0_3_1_3_0")
+
+[node name="Monster" parent="Stands/SkeletonWarrior" instance=ExtResource("3")]
+active = false
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.3, 0.0)
+
+[node name="Spot" type="SpotLight3D" parent="Stands/SkeletonWarrior"]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 4.3, 0.6)
+light_color = Color(1.0, 0.84, 0.66, 1.0)
+light_energy = 2.4
+light_specular = 0.0
+spot_range = 6.8
+spot_attenuation = 0.7
+spot_angle = 36.0
+spot_angle_attenuation = 0.6
+
+[node name="Label" type="Label3D" parent="Stands/SkeletonWarrior"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.47395, 0.0)
+pixel_size = 0.005
+billboard = 1
+double_sided = false
+modulate = Color(0.92, 0.9, 0.84, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "Skeleton Warrior"
+font_size = 40
+outline_size = 10
+line_spacing = -6.0
+no_depth_test = true
+render_priority = 2
+
+[node name="GiantRat" type="Node3D" parent="Stands"]
+transform = Transform3D(0.9997, 0.0, -0.02455, 0.0, 1.0, 0.0, 0.02455, 0.0, 0.9997, 0.09819, 0.0, -3.99879)
+metadata/idle_size = Vector3(0.4445, 0.72582, 1.67457)
+
+[node name="Plinth" type="StaticBody3D" parent="Stands/GiantRat"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.15, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Stands/GiantRat/Plinth"]
+mesh = SubResource("box_0_9_0_3_2_1_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Stands/GiantRat/Plinth"]
+shape = SubResource("shape_box_0_9_0_3_2_1_0")
+
+[node name="Monster" parent="Stands/GiantRat" instance=ExtResource("4")]
+active = false
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.3, 0.0)
+
+[node name="Spot" type="SpotLight3D" parent="Stands/GiantRat"]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 4.3, 0.6)
+light_color = Color(0.86, 0.88, 1.0, 1.0)
+light_energy = 2.4
+light_specular = 0.0
+spot_range = 6.8
+spot_attenuation = 0.7
+spot_angle = 36.0
+spot_angle_attenuation = 0.6
+
+[node name="Label" type="Label3D" parent="Stands/GiantRat"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.1, 0.0)
+pixel_size = 0.005
+billboard = 1
+double_sided = false
+modulate = Color(0.92, 0.9, 0.84, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "Giant Rat"
+font_size = 40
+outline_size = 10
+line_spacing = -6.0
+no_depth_test = true
+render_priority = 2
+
+[node name="Goblin" type="Node3D" parent="Stands"]
+transform = Transform3D(0.87632, 0.0, -0.48172, 0.0, 1.0, 0.0, 0.48172, 0.0, 0.87632, 1.9269, 0.0, -3.50529)
+metadata/idle_size = Vector3(0.6844, 1.41794, 0.74678)
+
+[node name="Plinth" type="StaticBody3D" parent="Stands/Goblin"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.15, 0.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Stands/Goblin/Plinth"]
+mesh = SubResource("box_1_1_0_3_1_1_0")
+material_override = SubResource("mat_dungeon_wall_blocks_l_None_None_None")
+cast_shadow = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Stands/Goblin/Plinth"]
+shape = SubResource("shape_box_1_1_0_3_1_1_0")
+
+[node name="Monster" parent="Stands/Goblin" instance=ExtResource("5")]
+active = false
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.3, 0.0)
+
+[node name="Spot" type="SpotLight3D" parent="Stands/Goblin"]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0, 4.3, 0.6)
+light_color = Color(1.0, 0.78, 0.62, 1.0)
+light_energy = 2.4
+light_specular = 0.0
+spot_range = 6.8
+spot_attenuation = 0.7
+spot_angle = 36.0
+spot_angle_attenuation = 0.6
+
+[node name="Label" type="Label3D" parent="Stands/Goblin"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.79794, 0.0)
+pixel_size = 0.005
+billboard = 1
+double_sided = false
+modulate = Color(0.92, 0.9, 0.84, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "Goblin"
+font_size = 40
+outline_size = 10
+line_spacing = -6.0
+no_depth_test = true
+render_priority = 2
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HUD"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1260.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 0.84, 1.0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+
+[node name="Status" type="Label" parent="HUD"]
+anchor_left = 0
+anchor_top = 1.0
+anchor_right = 0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -38.0
+offset_right = 1260.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 0.84, 1.0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+grow_vertical = 0

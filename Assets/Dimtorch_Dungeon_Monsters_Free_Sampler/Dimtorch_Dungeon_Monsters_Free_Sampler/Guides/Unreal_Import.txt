@@ -1,0 +1,29 @@
+DIMTORCH DUNGEON MONSTERS - UNREAL ENGINE IMPORT GUIDE
+Works in Unreal Engine 5 (and 4.27).
+
+1. IMPORT
+   Drag Monsters/<monster>/<monster>.fbx into the Content Browser.
+   - Import as Skeletal Mesh: on, Import Animations: on
+   - Import Uniform Scale: 1.0 (the FBX is in meters; Unreal converts it to centimeters by itself)
+   - Material Import Method: Create New Materials, Import Textures: on
+   Every clip becomes an Animation Sequence named after the clip (Idle, Walk, Attack ...).
+
+2. TEXTURES (the imported texture and the second skin PNG, dragged in too)
+   - Texture Group: 2D Pixels (unfiltered)   (this sets the filter to Nearest)
+   - Compression Settings: UserInterface2D (RGBA)
+   - Mip Gen Settings: NoMipmaps (or SimpleAverage for far away monsters)
+   - sRGB: on
+
+3. MATERIALS
+   - "base": Base Color = the skin texture.
+   - "cutout" (cloth, wings, hair cards): Blend Mode Masked, the texture's alpha into Opacity Mask, Two Sided on.
+   - "glow" (eyes, runes): the skin texture (times a brightness scalar) into Emissive Color.
+   - Second skin: a material instance with the other PNG (same UV layout).
+
+4. ANIMATION
+   - Looping clips (Idle, Walk, Run and the loops listed in README.txt): tick Loop in the Animation Sequence or in
+     the state machine. The clips play in place: move the actor yourself.
+   - Rig: the monsters use their own skeletons (no retargeting setup); play the clips on the imported skeleton.
+
+5. SCALE
+   1 meter = 100 Unreal units. Monster heights are listed in README.txt and Catalog/monsters.csv.

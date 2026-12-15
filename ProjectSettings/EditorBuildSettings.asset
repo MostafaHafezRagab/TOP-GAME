@@ -8,6 +8,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Mostafa's Part/Levels/Test Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Habiba's Part/Scenes/ActSceneTest.unity
+    guid: cf98d0da362d1544db877dc8e07805f3
+  - enabled: 1
+    path: Assets/Mostafa's Part/Levels/Test Scenes/TestLogic.unity
+    guid: 3327268bc0c2a5949aa29ba46cf2c776
+  - enabled: 1
+    path: Assets/Mostafa's Part/Levels/Zone 1/Act 1/ActScene.unity
+    guid: b855dac7e3878f34f991698f56127a02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

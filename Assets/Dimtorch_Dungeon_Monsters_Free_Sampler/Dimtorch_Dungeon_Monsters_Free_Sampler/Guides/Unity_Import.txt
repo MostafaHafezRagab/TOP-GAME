@@ -1,0 +1,36 @@
+DIMTORCH DUNGEON MONSTERS - UNITY IMPORT GUIDE
+Works in Unity 2021 LTS and newer, with the Built-in, URP or HDRP render pipeline.
+
+1. IMPORT
+   Copy a monster folder (Monsters/<monster>/) into Assets/. Unity reads the FBX; the GLB files need a glTF
+   package (glTFast or UnityGLTF) and are not needed in Unity.
+
+2. MODEL TAB (select <monster>.fbx)
+   - Scale Factor: 1, Convert Units: on   (the FBX is in meters: 1 unit = 1 m)
+   - Bake Axis Conversion: on            (else the root comes in rotated -90 degrees on X)
+   Click Apply.
+
+3. RIG TAB
+   - Animation Type: Generic, Avatar Definition: Create From This Model
+   The monsters are not set up for Humanoid retargeting; Generic plays the clips exactly as made.
+
+4. ANIMATION TAB
+   - Every clip of the monster is listed by name (Idle, Walk, Attack ...).
+   - Tick Loop Time on the looping clips (Idle, Walk, Run and the loops listed in README.txt).
+   - The clips play in place: move the GameObject yourself.
+
+5. TEXTURES (select both <monster>_<skin>.png)
+   - Filter Mode: Point (no filter), Compression: None, Advanced > Mip Maps: off (on for far away monsters)
+   - Alpha Is Transparency: on
+   Click Apply.
+
+6. MATERIALS (Materials tab: Extract Materials, then edit them)
+   - URP: Universal Render Pipeline/Lit. Built-in: Standard.
+   - Base Map = <monster>_<skin>.png.
+   - The material named "cutout" (cloth, wings, hair cards): Alpha Clipping on, Threshold 0.5 (Built-in: Rendering
+     Mode Cutout), Render Face: Both.
+   - The material named "glow" (eyes, runes): Emission on, Emission Map = the same PNG, color white.
+   - Second skin: put the other PNG on the three materials (same UV layout).
+
+7. SCALE
+   1 unit = 1 meter. Monster heights are listed in README.txt and Catalog/monsters.csv.
