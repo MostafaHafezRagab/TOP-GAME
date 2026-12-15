@@ -108,6 +108,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Tooltip("tap on the screen (phones)")]
     public bool useTouch = true;
+    [Range(.25f, 2.5f)] public float touchSensitivity = 1f;
 
     [Tooltip("how far away an object can be and still be interacted with")]
     public float interactRange = 3f;
@@ -150,8 +151,6 @@ public class PlayerMovement : MonoBehaviour
 
     private List<GameObject> watchedPanels = new List<GameObject>();
 
-    private Dictionary<int, Vector2> touchStartPositions = new Dictionary<int, Vector2>();
-    private Dictionary<int, float> touchStartTimes = new Dictionary<int, float>();
 
     public bool IsGrounded { get { return isGrounded; } }
     public bool IsCrouching { get { return isCrouching; } }
@@ -239,7 +238,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        bool mouseFree = Input.touchCount == 0 && MouseIsFree();
+        bool mouseFree = !Pad.TouchMode && MouseIsFree();
         UsedInput = mouseFree;
 
         // the mouse was freed with Esc, the next click only locks it again
@@ -323,10 +322,10 @@ public class PlayerMovement : MonoBehaviour
     void MouseLook()
     {
         // no Time.deltaTime here, the mouse already gives the movement of this frame
-        float mouseX = (Input.touchCount > 0 ? Pad.Look.x : Input.GetAxis("Mouse X"))
+        float mouseX = (Pad.TouchMode ? Pad.Look.x : Input.GetAxis("Mouse X"))
             * lookSensitivity;
 
-        float mouseY = (Input.touchCount > 0 ? Pad.Look.y : Input.GetAxis("Mouse Y"))
+        float mouseY = (Pad.TouchMode ? Pad.Look.y : Input.GetAxis("Mouse Y"))
             * lookSensitivity;
 
         if (invertLookY)
@@ -420,7 +419,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            if (Input.GetKey(crouchKey))
+            if (Input.GetKey(crouchKey) || Pad.CrouchHeld)
             {
                 isCrouching = true;
             }
@@ -529,15 +528,9 @@ public class PlayerMovement : MonoBehaviour
             TryInteract(new Vector2(Screen.width / 2f, Screen.height / 2f));
         }
 
-        // touch. when a finger is down the mouse part is skipped,
-        // because Unity also fakes a mouse click from every touch
-        if (Input.touchCount > 0)
+        if (Pad.TouchMode)
         {
-            if (useTouch)
-            {
-                CheckTaps();
-            }
-
+            if (useTouch && Pad.WorldTap.HasValue) TryInteract(Pad.WorldTap.Value);
             return;
         }
 
@@ -554,57 +547,20 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // a tap is a short touch that doesn't move much (so dragging to look around is not a tap)
-    void CheckTaps()
-    {
-        for (int i = 0; i < Input.touchCount; i++)
-        {
-            Touch touch = Input.GetTouch(i);
-
-            if (touch.phase == TouchPhase.Began)
-            {
-                // a finger that starts on a button is not a tap on the world
-                if (!Pad.Reserved(touch.position) && !OverUI(touch.fingerId))
-                {
-                    touchStartPositions[touch.fingerId] = touch.position;
-                    touchStartTimes[touch.fingerId] = Time.time;
-                }
-            }
-            else if (touch.phase == TouchPhase.Ended)
-            {
-                if (touchStartPositions.ContainsKey(touch.fingerId))
-                {
-                    float moved = Vector2.Distance(
-                        touch.position,
-                        touchStartPositions[touch.fingerId]
-                    );
-
-                    float held = Time.time - touchStartTimes[touch.fingerId];
-
-                    if (moved <= tapMaxMove && held <= tapMaxTime)
-                    {
-                        TryInteract(touch.position);
-                    }
-
-                    touchStartPositions.Remove(touch.fingerId);
-                    touchStartTimes.Remove(touch.fingerId);
-                }
-            }
-            else if (touch.phase == TouchPhase.Canceled)
-            {
-                touchStartPositions.Remove(touch.fingerId);
-                touchStartTimes.Remove(touch.fingerId);
-            }
-        }
-    }
-
     // shoots a ray from the eyes through the clicked / tapped point,
     // anything with an IInteractable script on it (or on its parent) gets Interact()
+    public System.Func<Ray, bool> TryPlaceRelic { get; set; }
+
     void TryInteract(Vector2 screenPoint)
     {
         if (uiOpen || UsedInput) return;
         Ray ray = cam.ScreenPointToRay(screenPoint);
         ray.origin = cam.transform.position;
+        if (TryPlaceRelic?.Invoke(ray) == true)
+        {
+            UsedInput = true;
+            return;
+        }
 
         RaycastHit hit;
 
@@ -679,8 +635,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         uiOpen = anyOpen;
-        touchStartPositions.Clear();
-        touchStartTimes.Clear();
 
         if (uiOpen)
         {
@@ -705,7 +659,7 @@ public class PlayerMovement : MonoBehaviour
 
     void LockMouse()
     {
-        if (Application.isMobilePlatform) return;
+        if (Application.isMobilePlatform || (Pad && Pad.Preview)) return;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }

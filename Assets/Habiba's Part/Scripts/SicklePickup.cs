@@ -79,6 +79,7 @@ public sealed class SicklePickup : MonoBehaviour
     }
 
     public bool Held => held;
+    public bool CanTake => item && !held && Nearby;
     private bool Ready => (!(movement is PlayerMovement pm) || (pm.canMove && !pm.PanelOpen && !pm.UsedInput)) && Time.timeScale > 0 && movement && movement.isActiveAndEnabled;
     private bool Nearby => (item.position - transform.position).sqrMagnitude <= pickupRange * pickupRange;
 
@@ -94,7 +95,7 @@ public sealed class SicklePickup : MonoBehaviour
             item.SetParent(mount, true);
         }
         else if (Input.GetKeyDown(dropKey) || pad?.Pickup == true) { Place(1.45f); return; }
-        if (swing <= 0 && (pad?.Attack == true || (Input.touchCount == 0 && Input.GetMouseButtonDown(0))))
+        if (swing <= 0 && (pad?.Attack == true || (pad?.TouchMode != true && Input.touchCount == 0 && Input.GetMouseButtonDown(0))))
             swing = Mathf.Max(.1f, swingDuration);
         float impact = Mathf.Max(.1f, swingDuration) * .5f;
         float before = swing;

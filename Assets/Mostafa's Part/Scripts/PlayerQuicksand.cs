@@ -474,14 +474,19 @@ public class PlayerQuicksand : MonoBehaviour
 
     // ===================================================== 3. QTE
 
+    public bool AwaitingEscape => isStuck && !isDoomed && !isDead;
+    public string EscapeLabel => $"Tap to escape   {pressCount}/{pressesNeeded}";
+
     private bool PressedThisFrame()
     {
         if (Input.GetKeyDown(KeyCode.Space))
             return true;
 
         // Mobile: a tap anywhere on the screen counts too
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+        if (playerMovement && playerMovement.Pad && playerMovement.Pad.Preview && Input.GetMouseButtonDown(0))
             return true;
+        for (int i = 0; i < Input.touchCount; i++)
+            if (Input.GetTouch(i).phase == TouchPhase.Began) return true;
 
         return false;
     }

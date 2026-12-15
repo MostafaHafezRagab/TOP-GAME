@@ -8,6 +8,7 @@ public sealed class StatueQuest : MonoBehaviour
     [SerializeField] StatuePanelOpener[] statues;
     [SerializeField] GameObject[] relics;
     [SerializeField] GameObject[] models;
+    [SerializeField, Min(1f)] float placementRange = 5.5f;
     [SerializeField] PyramidEntranceController entrance;
     [SerializeField] SequencePuzzle sequence;
     [SerializeField] Font font;
@@ -34,10 +35,7 @@ public sealed class StatueQuest : MonoBehaviour
     PuzzleManager manager;
     PuzzleProgress progress;
     PlayerMovement player;
-    Text status;
     RectTransform sight;
-    string message;
-    float until;
     int answered, collected, placed;
     bool solved, opened;
     BoxCollider door;
@@ -50,15 +48,8 @@ public sealed class StatueQuest : MonoBehaviour
         player = FindFirstObjectByType<PlayerMovement>();
         door = entrance.GetComponent<BoxCollider>();
         manager.onPuzzleSolved.AddListener(() => solved = true);
-        manager.onAttemptFailed.AddListener(() => { answered = 0; Notify("Try again starting with Ma'at."); });
-        sequence.onSequenceSolved.AddListener(() => { opened = true; Notify("The pyramid is open."); });
-        var bar = new GameObject("Relic objective", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-        bar.transform.SetParent(canvas.transform, false);
-        bar.color = new Color(.065f,.04f,.025f,.86f);
-        bar.raycastTarget = false;
-        Layout(bar.rectTransform, 0, -32, 690, 46);
-        bar.rectTransform.anchorMin = bar.rectTransform.anchorMax = new Vector2(.5f,1);
-        status = Label(bar.transform, "", 0, 0, 660, 42, 18);
+        manager.onAttemptFailed.AddListener(() => answered = 0);
+        sequence.onSequenceSolved.AddListener(() => opened = true);
         var dot = new GameObject("Aim", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         sight = dot.rectTransform;
         sight.SetParent(canvas.transform,false);
@@ -73,7 +64,12 @@ public sealed class StatueQuest : MonoBehaviour
             ConfigurePanel(i);
             PrepareRelic(i);
         }
-        Bind(door.gameObject, Place);
+        player.TryPlaceRelic = TryPlace;
+    }
+
+    void OnDestroy()
+    {
+        if (player) player.TryPlaceRelic = null;
     }
 
     static void Bind(GameObject target, UnityAction action)
@@ -155,8 +151,7 @@ public sealed class StatueQuest : MonoBehaviour
     bool Allow(int index)
     {
         if (solved) return false;
-        if (index != answered) { Notify("Visit " + guardians[answered] + " next."); return false; }
-        headings[index].text = guardians[index];
+        headings[index].text = index == answered ? guardians[index] : "Visit " + guardians[answered] + " first";
         return true;
     }
 
@@ -171,7 +166,6 @@ public sealed class StatueQuest : MonoBehaviour
         }
         statues[index].ClosePanel();
         answered++;
-        until = 0;
         manager.SelectSymbol(index,symbol);
     }
 
@@ -201,52 +195,37 @@ public sealed class StatueQuest : MonoBehaviour
         held[i] = true;
         collected++;
         relics[i].SetActive(false);
-        until = 0;
     }
 
-    void Place()
+    // Only the pyramid accepts a longer ray. Never place through intervening geometry.
+    bool TryPlace(Ray ray)
     {
-        if (opened || lastUse == Time.frameCount) return;
+        if (opened || placed >= 3 || collected < 3 || lastUse == Time.frameCount) return false;
+        var center = door.bounds.center;
+        Vector3 nearest = door.ClosestPoint(ray.origin);
+        if ((nearest - ray.origin).sqrMagnitude > placementRange * placementRange) return false;
+        bool direct = door.Raycast(ray, out var hit, placementRange);
+        Vector3 aim = direct ? hit.point : center;
+        if (!direct && Vector3.Angle(ray.direction, center - ray.origin) > 24f) return false;
+        if (Physics.Linecast(ray.origin, aim, out var obstruction, player.interactMask,
+            QueryTriggerInteraction.Ignore) && obstruction.collider != door) return false;
+        if (!progress.AllSymbolsDiscovered()) return false;
         lastUse = Time.frameCount;
-        if (collected < 3) { Notify("The seal requires all three relics."); return; }
         var order = progress.GetDiscoveredSequence();
-        if (order == null) { Notify("Wait for the guardians to rise."); return; }
         var relic = relics[placed];
         var front = Vector3.ProjectOnPlane(player.transform.position-door.bounds.center,Vector3.up).normalized;
         var across = Vector3.Cross(Vector3.up,front);
-        var center = door.bounds.center;
         Vector3 surface = door.ClosestPoint(center + front*5f);
         relic.transform.position = surface + front*.48f + across*((placed-1)*.94f);
         relic.transform.SetParent(door.transform,true);
         relic.GetComponent<BoxCollider>().enabled = false;
         relic.SetActive(true);
         sequence.SelectSequenceSymbol(order[placed++]);
-        if (!opened) until = 0;
-    }
-
-    void Notify(string value) { message = value; until = Time.time + 2.5f; }
-
-    string Direction(Vector3 position)
-    {
-        Vector3 offset = position - player.transform.position;
-        offset.y = 0;
-        float angle = Vector3.SignedAngle(player.transform.forward,offset,Vector3.up);
-        string side = Mathf.Abs(angle) < 12 ? "Ahead" : angle < 0 ? "Left" : "Right";
-        return $"{side}  {offset.magnitude:0} m";
+        return true;
     }
 
     void LateUpdate()
     {
-        if (!player) return;
-        bool show = !player.PanelOpen && Time.timeScale > 0 && (!opened || Time.time < until);
-        status.transform.parent.gameObject.SetActive(show);
-        sight.gameObject.SetActive(show && !opened);
-        if (!show) return;
-        string use = Application.isMobilePlatform ? "Use" : "E";
-        if (Time.time < until) status.text = message;
-        else if (!solved) status.text = $"{answered+1}/3   {guardians[answered]}   /   {Direction(statues[answered].transform.position)}   /   {use} to interact";
-        else if (collected < 3) status.text = $"Relics {collected}/3   /   Aim at a relic and press {use}";
-        else status.text = $"Gate   /   {Direction(door.bounds.center)}   /   {use} to place   ({placed}/3)";
+        if (player) sight.gameObject.SetActive(!player.PanelOpen && Time.timeScale > 0 && !opened);
     }
 }
-
